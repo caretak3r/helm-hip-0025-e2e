@@ -1,4 +1,4 @@
-From b5b26159dba20fe670374047d8d186cbf3ee6680 Mon Sep 17 00:00:00 2001
+From b6b8f696b22fdd3a1de3ba9a8c4cc581a11f83d2 Mon Sep 17 00:00:00 2001
 From: Rohit Gudi <50377477+caretak3r@users.noreply.github.com>
 Date: Thu, 24 Sep 2026 23:03:45 -0400
 Subject: [PATCH] build(hip0025-wire): plain chart-v3 lifecycle for the
@@ -451,10 +451,10 @@ index 000000000..933726e46
 +	}
 +}
 diff --git a/pkg/action/install.go b/pkg/action/install.go
-index 6fc919366..5516d931e 100644
+index f963a7c2e..02042a88d 100644
 --- a/pkg/action/install.go
 +++ b/pkg/action/install.go
-@@ -41,6 +41,7 @@ import (
+@@ -40,6 +40,7 @@ import (
  	"k8s.io/cli-runtime/pkg/resource"
  	"sigs.k8s.io/yaml"
  
@@ -462,7 +462,7 @@ index 6fc919366..5516d931e 100644
  	ci "helm.sh/helm/v4/pkg/chart"
  	"helm.sh/helm/v4/pkg/chart/common"
  	"helm.sh/helm/v4/pkg/chart/common/util"
-@@ -282,6 +283,10 @@ func (i *Install) Run(chrt ci.Charter, vals map[string]any) (ri.Releaser, error)
+@@ -292,6 +293,10 @@ func (i *Install) Run(chrt ci.Charter, vals map[string]any) (ri.Releaser, error)
  // When the task is cancelled through ctx, the function returns and the install
  // proceeds in the background.
  func (i *Install) RunWithContext(ctx context.Context, ch ci.Charter, vals map[string]any) (ri.Releaser, error) {
@@ -1052,7 +1052,7 @@ index 6156fe5c8..59b650142 100644
  	), nil
  }
 diff --git a/pkg/action/rollback.go b/pkg/action/rollback.go
-index fc7f07656..1aadfd2ae 100644
+index c2f3543e2..5397d28e3 100644
 --- a/pkg/action/rollback.go
 +++ b/pkg/action/rollback.go
 @@ -18,6 +18,7 @@ package action
@@ -1062,8 +1062,8 @@ index fc7f07656..1aadfd2ae 100644
 +	"context"
  	"errors"
  	"fmt"
- 	"time"
-@@ -79,6 +80,11 @@ func NewRollback(cfg *Configuration) *Rollback {
+ 	"log/slog"
+@@ -80,6 +81,11 @@ func NewRollback(cfg *Configuration) *Rollback {
  
  // Run executes 'helm rollback' against the given release.
  func (r *Rollback) Run(name string) error {
@@ -1075,7 +1075,7 @@ index fc7f07656..1aadfd2ae 100644
  	if descLen := utf8.RuneCountInString(r.Description); descLen > MaxDescriptionLength {
  		return fmt.Errorf("description must be %d characters or less, got %d", MaxDescriptionLength, descLen)
  	}
-@@ -87,6 +93,12 @@ func (r *Rollback) Run(name string) error {
+@@ -88,6 +94,12 @@ func (r *Rollback) Run(name string) error {
  		return err
  	}
  
@@ -2081,7 +2081,7 @@ index 000000000..e0cc77595
 +	return client.GetWaiter(strategy)
 +}
 diff --git a/pkg/cmd/install.go b/pkg/cmd/install.go
-index 182b4a7ff..21d409fba 100644
+index dd61fd702..3c635102c 100644
 --- a/pkg/cmd/install.go
 +++ b/pkg/cmd/install.go
 @@ -38,7 +38,7 @@ import (
@@ -2093,16 +2093,16 @@ index 182b4a7ff..21d409fba 100644
  )
  
  const installDesc = `
-@@ -252,7 +252,7 @@ func addInstallFlags(cmd *cobra.Command, f *pflag.FlagSet, client *action.Instal
+@@ -245,7 +245,7 @@ func addInstallFlags(cmd *cobra.Command, f *pflag.FlagSet, client *action.Instal
  	}
  }
  
--func runInstall(args []string, client *action.Install, valueOpts *values.Options, out io.Writer) (*release.Release, error) {
-+func runInstall(args []string, client *action.Install, valueOpts *values.Options, out io.Writer) (ri.Releaser, error) {
+-func runInstall(args []string, client *action.Install, valueOpts *values.Options, out, registryClientOut io.Writer) (*release.Release, error) {
++func runInstall(args []string, client *action.Install, valueOpts *values.Options, out, registryClientOut io.Writer) (ri.Releaser, error) {
  	slog.Debug("Original chart version", "version", client.Version)
  	if client.Version == "" && client.Devel {
  		slog.Debug("setting version to >0.0.0-0")
-@@ -349,12 +349,7 @@ func runInstall(args []string, client *action.Install, valueOpts *values.Options
+@@ -353,12 +353,7 @@ func runInstall(args []string, client *action.Install, valueOpts *values.Options
  		cancel()
  	}()
  
@@ -2274,7 +2274,7 @@ index 6998e341a..fe5418664 100644
 +	return result
 +}
 diff --git a/pkg/cmd/template.go b/pkg/cmd/template.go
-index 5645ab33d..a81a191c0 100644
+index 80e413800..3a4e72128 100644
 --- a/pkg/cmd/template.go
 +++ b/pkg/cmd/template.go
 @@ -29,15 +29,16 @@ import (
@@ -2297,12 +2297,12 @@ index 5645ab33d..a81a191c0 100644
  )
  
  const templateDesc = `
-@@ -105,7 +106,11 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
+@@ -98,7 +99,11 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
  			client.Replace = true // Skip the name check
  			client.APIVersions = common.VersionSet(extraAPIs)
  			client.IncludeCRDs = includeCrds
--			rel, err := runInstall(args, client, valueOpts, out)
-+			reli, err := runInstall(args, client, valueOpts, out)
+-			rel, err := runInstall(args, client, valueOpts, out, cmd.ErrOrStderr())
++			reli, err := runInstall(args, client, valueOpts, out, cmd.ErrOrStderr())
 +			rel, releaseErr := newTemplateRelease(reli)
 +			if releaseErr != nil {
 +				return releaseErr
@@ -2310,7 +2310,7 @@ index 5645ab33d..a81a191c0 100644
  
  			if err != nil && !settings.Debug {
  				if rel != nil {
-@@ -119,26 +124,26 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
+@@ -112,26 +117,26 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
  			// we always want to print the YAML, even if it is not valid. The error is still returned afterwards.
  			if rel != nil {
  				var manifests bytes.Buffer
@@ -2344,7 +2344,7 @@ index 5645ab33d..a81a191c0 100644
  							if err != nil {
  								return err
  							}
-@@ -151,12 +156,12 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
+@@ -144,12 +149,12 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
  				if len(showFiles) > 0 {
  					// This is necessary to ensure consistent manifest ordering when using --show-only
  					// with globs or directory names.
@@ -2359,7 +2359,7 @@ index 5645ab33d..a81a191c0 100644
  
  					manifestNameRegex := regexp.MustCompile("# Source: [^/]+/(.+)")
  					var manifestsToRender []string
-@@ -229,8 +234,62 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
+@@ -223,8 +228,62 @@ func newTemplateCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
  	return cmd
  }
  

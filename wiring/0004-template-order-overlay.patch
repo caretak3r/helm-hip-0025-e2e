@@ -1,4 +1,4 @@
-From f91415c4d98aaa6a2ccdda1c891cd11be1667cb6 Mon Sep 17 00:00:00 2001
+From 89a7059909fe33c615b0c143b2b7b19fb09a48e0 Mon Sep 17 00:00:00 2001
 From: Rohit Gudi <50377477+caretak3r@users.noreply.github.com>
 Date: Sun, 1 Nov 2026 22:03:48 -0500
 Subject: [PATCH] build(hip0025-wire): ordered template overlay for trees that
@@ -12,7 +12,7 @@ Signed-off-by: Rohit Gudi <50377477+caretak3r@users.noreply.github.com>
  create mode 100644 pkg/cmd/template_order_v3.go
 
 diff --git a/pkg/cmd/template.go b/pkg/cmd/template.go
-index a81a191c0..b25f3a624 100644
+index 3a4e72128..fa57c9f65 100644
 --- a/pkg/cmd/template.go
 +++ b/pkg/cmd/template.go
 @@ -41,6 +41,9 @@ import (
@@ -25,7 +25,7 @@ index a81a191c0..b25f3a624 100644
  const templateDesc = `
  Render chart templates locally and display the output.
  
-@@ -252,9 +255,9 @@ func newTemplateRelease(rel ri.Releaser) (*templateRelease, error) {
+@@ -246,9 +249,9 @@ func newTemplateRelease(rel ri.Releaser) (*templateRelease, error) {
  	case *releasev1.Release:
  		return newTemplateReleaseV1(r), nil
  	case releasev2.Release:
@@ -37,7 +37,7 @@ index a81a191c0..b25f3a624 100644
  	case nil:
  		return nil, nil
  	default:
-@@ -277,7 +280,14 @@ func newTemplateReleaseV1(rel *releasev1.Release) *templateRelease {
+@@ -271,7 +274,14 @@ func newTemplateReleaseV1(rel *releasev1.Release) *templateRelease {
  	return result
  }
  

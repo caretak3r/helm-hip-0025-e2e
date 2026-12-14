@@ -1,7 +1,7 @@
 # Wiring patches (test only)
 
 Upstream Helm cannot install a chart-v3 release yet. At the commit that the three pull requests start from
-(`bc232c531`), and on `main` today:
+(`3d66be15b`), and on `main` today:
 
 - `helm install` and `helm upgrade` stop with `invalid chart apiVersion` for a chart that is not v2
   (`pkg/action/install.go`, `pkg/action/upgrade.go`).
@@ -24,7 +24,7 @@ The patches in this directory connect the `helm` commands to that code, so that 
 | `0003-readiness-overlay.patch` | PR3, combined | `pkg/action/wire_readiness_v3.go` (46 lines). It gives the `helm.sh/readiness-*` annotations of the resources to each chart-v3 wait, for a plain `--wait` and for each batch of `--wait=ordered`. |
 | `0004-template-order-overlay.patch` | PR2, combined | `pkg/cmd/template_order_v3.go` (56 lines). It makes `helm template` for chart v3 print the manifests in plan order, with resource-group delimiters, when the plan has more than one batch. A plan error stops the command. |
 
-Each patch is the output of `git format-patch` for one commit. `0001` is on top of the upstream commit `d31cd6992`.
+Each patch is the output of `git format-patch` for one commit. `0001` is on top of the upstream commit `3d66be15b`.
 `0002`, `0003` and `0004` are on top of a tree that contains the pull request named in the table. `make run` and
 `make build` apply the patches with `git am -3`.
 
