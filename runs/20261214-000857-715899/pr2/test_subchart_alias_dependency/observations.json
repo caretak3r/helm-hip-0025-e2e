@@ -1,0 +1,11 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:14:18.603  apply  Deployment/zeta",
+      "00:14:22.210  ready  Deployment/zeta",
+      "00:14:22.255  apply  Deployment/alpha",
+      "00:14:25.263  apply  Deployment/parent"
+    ]
+  }
+]

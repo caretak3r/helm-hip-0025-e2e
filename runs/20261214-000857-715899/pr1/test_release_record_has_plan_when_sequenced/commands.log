@@ -1,0 +1,111 @@
+00:14:03.211 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-release-record-has-plan-when-sequenced --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:14:03.258 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr1-release-record-has-plan-when-sequenced
+[exit 0, 0.0s]
+namespace/e2e-pr1-release-record-has-plan-when-sequenced created
+
+
+00:14:03.298 $ .bin/helm-pr1 install plain charts/hip-subcharts --namespace e2e-pr1-release-record-has-plan-when-sequenced --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 3.9s]
+NAME: plain
+LAST DEPLOYED: Sun Dec 13 19:14:03 2026
+NAMESPACE: e2e-pr1-release-record-has-plan-when-sequenced
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:14:07.176 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-release-record-has-plan-when-sequenced -l owner=helm,name=plain -o json
+[exit 0, 0.1s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLyt4WVhYUGF1aGI5S3g3ZGwzdG43T0NQUW9ObnpnT1FZcHlrYVNBcEJwZE9SNUtGclVRZnJpVytrdUcvMzdFcERwemtuSHRiem1NWk1vTmtyYlhYM2w2V2R2d01CT1FFK0NCbmtBcGdBaXJtRXZqUFlFNExwYjhsSkdkeVF4TGdBOWQyVzVialdvNTM3N1I5NTUxdmUyZGUwN0Ziam1VM2Zkc0dKbUR3cHlFSlViaWd1YVpTQUIrRVFtbkltSUVsenhuUkJKaEFhYWdYQ3ZpZzV0MmFBR2V3MEtWS1RqUk1vSWJsN3grSnpLVUVKbGlTUXUwNDdUUG43SFdrUVhocjJiYmJOSG9sbFpHUW5JaUVDRXlKTXNnYWx1R05mNHVVaXJWWlFJU281dDhOYTdhd2JZOFlDQmIxNzdtVS93RW1nRGtkMXhHWFhqa2poTlN3aktaS2NSbGgvRXhsalYwZ1pVblJVQXRVNVZFbTkyVUdFQ3htd0p5QmZiZ1orRnFtZXFnTStGL3FOQ3R0YnlaYWtGd3FxbVd4S2F0QkdmRWJqVjJneGg1RUJFU3N2RVc2V0pDdFdaUHVZLzhzN3dIdXI2Z1JMSDZXZFFjNUlqVEJTd0dCLzZXdVFpM2c2L2JyMWdSTTRrZmdpd1ZqSnRDRTV3enE0K3JWazQxdksxazhNZ21UTTUyejBpYVZtd0R4bEE1NzU5L0R3WTFDSHRhWWo3TjQ4SmlPZ3ZFS0JlMG1pc2FMcE5mbHlBdFQ3STNwMU0weUxFWlBuMmhIeGdGN1NIb2Rpbmw3bWZUQzlMTFhvWWozZFh3WHBxRkk2ZFZkNS92MXBxUG5FL3VxaWhPTVdNelpJcjdyMFBqK2tsMkxaSW01VnNqdFAxN3plSWsyWVhvOWNkbzkzbC9CY2N5d3VNbVIrNjRWQnYwVkhueGNKZzhmcnFETEZ2R0ZQTmJYeVhVOEdXVngwTGVuOS9JcTdIVVgwOGhobjJqM1BkbDBGanROM2ZaOG1EL2hZUHp3S1pWcE9MaGtPRmpuVTdkZjVyTHUwVTZLM2JHS294c2JlV0dySEllOXJwNU9SZy93d3pxYjhySENUeklsYm4rRkwyUktQSlZlODJhR29zL3B2TlJNTzJrU2pEVU8xbGtTZks3eHg3ckt1VTZLZ2o2Tm8vVlRxVzg2NmE1ZTZaell1N1dEbTFVY2ZmekJWWTVIREhNblI3eHZ3Nmk5R0htWDJkUWREK1BKWlk3YzBYMGMzU3dScis3TnFzWUVOMHNrUmhtTW1neUxBNjVlSjcyK3Erdmt4VkZZNjl2aG1KNUdTVjNEM1QxdVJ0Tm83Y1NUandzWU9WbnNmazVyclgvQ2ZSNk1GZXAzbHloZ0QrUmVwbmRSL0FsNW95SG00NmM0YXRxSE9zSmVkeE5IL2NkS28zY3p4THhONDRONjdmL2dZR1RqRHdsTHF2cDNzeVJJVzJIdlhJV0Q3aEtMWVN1OFNGZnpvVXlQY2QwY2NXYkRxSzlHd1ZoTkoreWdUbS9udG5zRzJJYzRXbWVrOHMwcnp0VWJOVi8zaEg1L2ZkZGxpQTkzUGs3LytBT1lnTXRFVTA3MjU0VGR0dHgzOTY3ck45dSs1NTIxM1BlZTEzWmN4N0xmbFVmRjFuemo0WjFMZWJhQi9QaTVUV0hVZkVDRDhlUGZQVTlYd1NpZmVzTTBGSmRMNUExcDJCdW00YzYzTk94ZGN1U2UwNnRkanYrUDFyYmRjbHAycmZXckNaYVFMVWkxOVpmYm1QOE1VaVlSWk1CLzNwcUFjcGpXbTdqdm5MbnZMY2h5S2tpMUljSmtjMEVZM0FEZit4OXJxN2xUeU90OTh4U09QNDBWemdpSCsrMTNOM3FwbjIyWFpTcS85N2J0Vjk4WW1OWE9yL2FZdjZtMisrN01iam4yZWZ2Y2NXdG5BQTRGblJPbGdROHN5NXFKZnhsM2NsRmc0cGZuODhGeDBuaXhEb0pGWloyWmVEbTdmUVBtdVdvc25abDRwQ0x4all1cTUrQkU2Sm5ZdHhyK1RCaEc2VVMvYkFSbVF1VUVWM01GeVJuRlVQbUdVdzRWWVFScldWVFhESU5EamJOcmlBaFR2dkVNODd5Q2I4dUxlMUg3bFllQnlnOTdFMlVZZGVUeW8wbkJxYWdhanFDQW1OeVNnc3Jram1BcEV1VWI5bjRkbGtKREtraWhhcWhoV0Q4U1doSDBNbWtZbFF0ODQ1VUpYcTI1WFRCMkt4bkZHOThJNXpkUzN4WkVWVlY3V1ZqYWhBcWkxRzBoRWZFUEx4bEdwblVlRU8wYnp6blVtVzgwVENPWGhmYU5jM3Q3dkpJS3FpbGtsZC9xN0x6ak5mbHg3czVNek1SZis2Sks3OEFaMWZoa2IxUXNwN2lqSXZnRmY3emdmanZrSDNMSWZwYzhNTWwrNm1TZjFPMytDVmJaYy95Q1c0Nmd2dzF6cW1GZXR5YW5lR011NVNtMm1FdjVDNDdZbzM2YjRhZk1jUGpQcldOV3JhcktJUzZiR09JU0t5OGNxeUNNUUVXc2dtQlpKRllHbFpVektLeFZSb1NseVBjRkVaZ2sxZHVFbkcyK2NhSXpXYjVHVVFxQzdYOEhBTE5uN2lDcEVRQUE="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:03Z",
+                "labels": {
+                    "modifiedAt": "1797207247",
+                    "name": "plain",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.plain.v1",
+                "namespace": "e2e-pr1-release-record-has-plan-when-sequenced",
+                "resourceVersion": "1716018",
+                "uid": "3a18857c-9e1f-49dd-add2-e0cd72d268f7"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:14:07.234 $ .bin/helm-pr1 uninstall plain --namespace e2e-pr1-release-record-has-plan-when-sequenced --kube-context kind-hip0025-e2e
+[exit 0, 0.2s]
+release "plain" uninstalled
+
+
+00:14:07.407 $ .bin/helm-pr1 install ordered charts/hip-subcharts --namespace e2e-pr1-release-record-has-plan-when-sequenced --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 8.8s]
+NAME: ordered
+LAST DEPLOYED: Sun Dec 13 19:14:07 2026
+NAMESPACE: e2e-pr1-release-record-has-plan-when-sequenced
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:14:16.212 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-release-record-has-plan-when-sequenced -l owner=helm,name=ordered -o json
+[exit 0, 0.1s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLyt4WWJXL2F2aGIvS3BIdm0zdWxwTTFEWVNYUy93WFFFZEoyWGFFZEtSblY1RGdtY2V2WVdXeWVWdkhkcjV5VUZGYmEzWTM3Y2dnazdKeUgzem41MlQ3SFQ0REJEQU1YOENMR0JZNkJEZ2liY3VBK2dTa3BoUHdXNDV6eUZZNkJDMnpUYmhxV2JWak9yZFZ5clJQWC9IQjAwalFicG1XWURkYzBnUTRvL0cyVkdBdFVrRndTem9BTGZDWWtwRlJEUE1zcGxoam9RRWdvWndLNG9MYTcxZ0ZLWVNFVnlneExHRU1KMWYvblVLYWNBeDNNY1NFcW0rYVJkZlRhVTkrL05relRibWhkWlVxTGNZNVpqQmtpV0doNENaVjc3ZDhzSVd5cEZ6Q0tpTXkrYThaa1pwb08xaUpZMVArbm5QOEg2QURtWkZSN25EdHFoakV1b2ZJbUZMZ1UwK3hJcE1lVkkyRndkaXhtVVJtSEN1N3JCRVN3bUFCOUFqYnVKdUJlaGJxTkRMaGY2ekJMYkhzRExYRE9CWkc4V0tsc0VJcmQ0K1BLMGZGR0NUTVlVZldLWkRIRGE3MDJ1dkg5dTNhMzlONHlIY0hpZDYxV0tqc0dkZkNTUU9CK3JiTlFBN2hmMzY5MVFEbDZCQzZiVWFvRGliT2NRcm1idlhyeStOdUNGNCtVdy9oSTVsVFJwR1FUd0k2UWZ2ZjB1OSsvRXBHREpNcEdhZGgvVEliZWFCRjVyVVlVakdaeHQ1TkZqcDhnWjBUR2Rwb2lOdnp4bWJSNTZOR0h1TnNtS0d2TjQ2NmZuSGZiSk1wNk1yenhFNThsNU9LbS9mMXkxWmJUTy9PaTlPTU5hWmpSV1hqVEp1SHRPYjFrOFJ4bFVrUjI3L0V5QytmUnlrOHU3NnhXTitzdDRDaWtpRjNsa1gzUzlMM2VBdlUvemVPSGp4ZlFwclB3ak8vaWErY3l2QnVtb2Rjeng3Zjh3dTkyWnVQQW9wOUo1d05ldFdjVnBrNXJPc2gvSUcvMDhEbmhpZDgvcDhoYjVtTzdwMkpaZGtrN1FmWkloTUdWR1RsK1U0Mzlia2VPNzRZUDhPTXlIV2NqZ1g3d0JOdTlCVHJqQ1haRWNwazEwaWo0a2t3Vlp0Sk9ZbThra2JkTVkrOUxyYitMUzgyMWs4anJrVEJZL2xENHhuZWR4U3VjZDJZbDI3OWFoTUduWjF0cVBLUW9zL0lvNjVrd2FNMkd6bms2dGtlRDhPNDhqK3poYlJoY3phT3NmRGVMV3NlN21rZHNtTUtnUVJIYnN0VnRKNWMzZFo2Y01QQnJmSlVlbGVNZ3JuTll2ZU5HTUE2V1ZuajNhUVlES3czdEwwbU45U2U5TC8yUmlIcWRlZVRSQjN6TGs1c2cvQnc1d3dIS1JqL0NvR0Z1NC9DN25WVVk5QjVMak03VkFHVXRFbTdsYS9PRC9hR0pQc1kwTHZQZlNXTXZhZnJkVStIM08zUEVCazMvTEZsTUJ6eloxZXZrVVVaTkdQVEUwQnVKOFIzZHl0UCsyS28xUUQrR3dUTEZKVzllMlZ6c3lmbXl5K1NIeTVzT2piSkJ4ZVBrbjMrQURqSWVTNUxoelRsaHRnejc1TmEyM1ViTGRaeWpwdjNCY1ZxV2JSbm1pVG9xMXZxZXhUdmwvR2dGczkxMW04Q2c4UkQxUjQvdnJhY0xiNWlQblVIaXMvTjU1QXlJM3gwa2ZzVmI0bmZQczhnK0pSZFZqUDhMMXBiWnRKcG1qZlZlQjNOSVo3amMrdFUyNWo2QmhQSUlVdUErclhWQU1walVtN2hySGRrZkRFaHp3bkM1SWNKNGRZWXBYQUhYK1lWc09YZUk4WHJmUE1UR1QyT0JVcHpCemZaYmpWN3laNW9xVGVwN2E1cHUrUTJCWHU3OFlxUHpUcmJ0a3lPemFabW5yVlBMcnBrQk1zaklGQXNKWEdBWXhvVDlTN3Zoc3dKaFY1M1BXOGZKOFF0MUlsaVUxSm13bDdQYjFXQ2VpK081TldHUGhNV3VkbGJXSEJsbWNzSTJwWVk3WVpxbW1PaXFRbURDUkk1Uk9WZmduQklFaGF0WmFpZ3d4VWp5b255bWFSbVVLTDJFRWFiQzFaNWducGZxYS9Wd0Eyb2p1ZTFJZmVoZUxVMnJQYXVQeEVWR1dGbHdlQVZFK0JvWGhNYzNHSEVXQzFjek4zS0lNd2tKdzRXb1ZUWE5lQTVvZ2FPWFNVMHJXZUJxcjBqd1N1WjZSdWsxcHdTdFhNMmZYbkY1WFdCUlp1MUZVTkdFTUN6RWRjRWo3RzQvMHJSVXl0ekQwdFdlY2loVFZ6dld0WndYMHRWT3pmV3VKR0ZFRWtoTHZ0WFJPYnN5K1c3czFvUk4yTnU4S01QYllrWTVQcGdicFpWRDJGRWErQU4rdk9qOVpjai9pU0diWFhLTEpKdXBnM2xTbC9zSFVHVmo0dy9Zc3FQNmx6Q0hFdVoxYVhJSU42YWNIMEtMS2VkL3dJaU4xbDh5L0JZWmdBNXlDcGtxcE9vbTE5SUJ4WE5NcTlaVGVhN3ZKMktjcTVHcGc4MDFRRWU5d0xKTDNkZlc2bC9MT3ZMK1hnYzRUcDZiMlduQnM2MnJBTW1mKyt5MVhqL2I2c3hmSHQvcklJY0ZadktzYXFZL2w3MTAxVzV2ZGRMNk51YWZyeENlQTdEMlMyMjVmVit3Y2xyTDNPc2dxdlB3Vk4zelhQOFNndzdVY2dJdW1ER0J2ODh3UStWVlZnU0xndUFDdUZOSUJYNnBFaXZiaE1WNFdTcS9FZVRla2dDc3k3eThBV3hQMkwvQ1Z0MXE3SVZtNis5azlxMno2SDJBdStrK0FKdXA3MytaZXlycy9ZaDIxc0FmdzNCMllPeHBETmZWaGREMmtsUmJrY2dod3NBRjJNWkdYbGhHZ1NtR0Foc0ZScnlJalJRS1E2MW1ZNUZpWm15RGdubE9WOTh5TEZPdUVBc0J3ZnEvQXdEN2w0ZWtSaFVBQUE9PQ=="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:07Z",
+                "labels": {
+                    "modifiedAt": "1797207256",
+                    "name": "ordered",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.ordered.v1",
+                "namespace": "e2e-pr1-release-record-has-plan-when-sequenced",
+                "resourceVersion": "1716593",
+                "uid": "8beca704-2a33-4f9c-9434-c0acd9cc5c58"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:14:16.280 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-release-record-has-plan-when-sequenced --wait=false
+[exit 0, 0.1s]
+namespace "e2e-pr1-release-record-has-plan-when-sequenced" deleted
+
+

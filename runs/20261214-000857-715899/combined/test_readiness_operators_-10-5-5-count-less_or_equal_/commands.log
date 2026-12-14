@@ -1,0 +1,30 @@
+00:16:56.580 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-readiness-operators-10-5-5-count-less-or-equal --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:16:56.627 $ kubectl --context kind-hip0025-e2e create namespace e2e-combined-readiness-operators-10-5-5-count-less-or-equal
+[exit 0, 0.0s]
+namespace/e2e-combined-readiness-operators-10-5-5-count-less-or-equal created
+
+
+00:16:59.673 $ kubectl --context kind-hip0025-e2e patch Probe probe -n e2e-combined-readiness-operators-10-5-5-count-less-or-equal --subresource=status --type=merge -p {"status": {"count": 5}}
+[exit 0, 0.1s]
+probe.readiness.hip0025.example/probe patched
+
+
+00:16:56.671 $ .bin/helm-combined install r charts/hip-readiness-basic -f runs/20261214-000857-715899/combined/test_readiness_operators_-10-5-5-count-less_or_equal_/values.yaml --namespace e2e-combined-readiness-operators-10-5-5-count-less-or-equal --wait --timeout 2m --kube-context kind-hip0025-e2e
+[exit 0, 3.1s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:16:56 2026
+NAMESPACE: e2e-combined-readiness-operators-10-5-5-count-less-or-equal
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:17:00.748 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-readiness-operators-10-5-5-count-less-or-equal --wait=false
+[exit 0, 0.1s]
+namespace "e2e-combined-readiness-operators-10-5-5-count-less-or-equal" deleted
+
+

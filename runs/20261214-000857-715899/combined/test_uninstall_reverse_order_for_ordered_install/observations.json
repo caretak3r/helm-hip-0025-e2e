@@ -1,0 +1,10 @@
+[
+  {
+    "label": "uninstall timeline",
+    "value": [
+      "00:09:56.646  delete Deployment/parent",
+      "00:09:56.758  delete Deployment/subchart-b",
+      "00:09:56.870  delete Deployment/subchart-a"
+    ]
+  }
+]

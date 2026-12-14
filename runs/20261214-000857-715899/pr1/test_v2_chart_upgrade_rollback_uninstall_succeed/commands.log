@@ -1,0 +1,161 @@
+00:14:40.896 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:14:40.939 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed
+[exit 0, 0.0s]
+namespace/e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed created
+
+
+00:14:40.978 $ .bin/helm-pr1 install r charts/v2-annotated --namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 0.6s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:14:41 2026
+NAMESPACE: e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:14:41.546 $ .bin/helm-pr1 upgrade r charts/v2-annotated --namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 0.2s]
+Release "r" has been upgraded. Happy Helming!
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:14:41 2026
+NAMESPACE: e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+
+
+00:14:41.734 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed -l owner=helm,name=r,version=2 -o json
+[exit 0, 0.0s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLzZSV2YyK2p1QmI5S3BiMzM5Q0NFOUlKMHY0UnNoTkNweittblJZU1hsWXIyN2pneHRnV05rblRLdC85Q1pxa25abjN1dHJaaUVyWXZ2ZmNjMjd4c1YrZ3hCV0RBYXhoRDNMNW9HRHdBaDk0YmV4Zk9kTkNiVmtPQTRoY05IUTg1SGo5TzI4VWVJTmc0SjI0ZlcrQXpoelhEMXdYOXFEQWY1OHk5QVpuWi8xalNzNE1yYm0yWEVrWXdIdGQxRGhuZ0twS0MyWVo3RUZqc1cwTURPQVJkOWVEdE1TMWJWbFd6T0ljVzl5KzcwV3NrWU9sVkJaYmxzTWVYTFBhdklLN0o5N0p6eVZ2dlNGWUk5QWhnZzIzSlNocTFXaXd4K0JLR3VDQXFqRVdiRlM5ZWczUkFuTUpIR2VEdWUyQm1qMHlhdmZEMzFXZHM3b3JqVFZQanRYWHFDdXRtY3lacEp3WkdQem55TmswNUg5U3JabFdobHRWYjJFQUg3aGd3ZWxweDlTY3ZxWXdpWWxvZTIzcmh1MyszUFdnVUhRRkE5a0kwWU9XVlZwZyszMnQ0K1FwMXZwa2l5dlJFdXQ2Q09OdG1GN3k4QkZIMDIwK0NmdDRmcXZpS04rU2ZyS0pvMmxEcXBHN21OOXFndnpuZU9JV0ZKWHJQSDFheGJOOFRTdFQ1RWk0ZUJKdVNEVFZoSS90eFR3djhmem15MkllNnFSS3RoU0pOWGxVeFdJZWJ1aDJoQzV2ZEkxVGYzWE53OC9aUERTa0wyeVcrdTZrOGtRZVRWZUwrVzE1WGFnaWp2eVNwUGZEZUJhV3RFcWFmT0tWZERiK0VrL0NrbFQrT28rbUxrNUhEWDFXWCtMSnVJaWpVcERJYlNncTFyUktua2svMlM3UXZjMzY1K3Q4UGg3RzBYUkR4L3FaUnNsamh6ODdGelI2MGdzMGZiN200NmNKSHhjVUpTWkxyMXpTajRmdE9KNkVkakcvZmNTZm44cEZsUmo2ckFxR3BodjZoeXBvTk4yMnZDL1M2WWJPM0phWG02VmUyd2MzdXp0dytrSFRwTU0waS9SY2tObmxNSjdaVnRNUEdzUFJ2dlliMTljOE41dWZXNXo2WlI2Sk5WbmwyMFY2SmU2alpJdlQwZW9lSlk4RSthdVc0K1g0bU5QT3VZdFVOTm44L1BrTnEvMXpDMUpOYlhhbmlod2xmTUlQODEyZUp1bFV0bXVzYjRvTGtaVmtsZ2k2OVYvbnY0V2poNXYzV09NQ3AxNlpvZVFtVDUvTWZUUXlPTDN5cjNsNG5xMzhkVDROdDluOFNoQjU4K1hpbTJzbjFYU0RrMHhRZWFVSkdnemoyZUpwVWxsTnFwdGgvUGxxVGFwTVo2NVgwckcyMmZ5MnpLS3B1K2g2R2phTDFCUFhQTndzNXVjdG5zMmkrRjk4RTdkbEhrMzVZbjRsSmxYNy9ybjluendTNUcwSThsdjg3MkllYnRUdnNBY3JsVnRlc1lQYnVTTUhuZDJoZm9ENmdmdnB4RHR6QndNZjlUODU3cUExdk4yZlBiakdvbW0zNUF2a0ZTN2FURmx3K1JSNEorak13VUp6MmZsZVE5cVFRaWlDQlF4ZWRyMFB3bmU3SGpTMFpCVStiUDNYMFJzNTEzVTlwM3Z1WERmb25nejJPazh4aDV3ZnBIaGROUElDM3cvOFR5ZWprZWNQUm4xL2I5MjdIcXl3NUEvTVdCaEF4M0dXOGpmd1RUVTFaUUY0NzhIdkRPdjB6WHRNUXpydldjbzNsd3pBMmx2S0ZaZDVBQ1pLUHZEaUV1dWxQSGg4c0pRQXRDWVdnTm94RFdtSDcxeTZXd2FnWktJNk1lVnB6VXhIeHVuc1BBQ21JZDNiVWg2eDJsTkdTU1p0dDlyUlhNcWwvRWpMeitiNWF3STBycG0wVHY0UFJiUW9CQnUyRndGZTNrazRyTzErUmNOdklQbmJNOUNVcWhINS96a0Z2MjhEMXRxY3Z2WGlqKzdvcnBpMEh6VURhLzNQdXRFbEdNMW9GMWN6TFRqRkpnQmVPelJNTUdwVnZjZW9zS1hsQlNaTW1BQzhZSzNmbDkyMU1ZZTJIQkxlODJ4LzRxTmtBSTQ4MnA5bGRjVmxKeUtxTVdWZldjMVYvbzFSSlhNVEFQY1FSNVcwbUV0V20yTXFBTTYrTFJ0RzNpWUI2SFovQUg3YS9EL0ZmRzJFK0tvRXA5c0F4QTlYeW42dG1lbDZ2NVR2YnhtbzExMEpqTWEwM2ZNTU1VZlhuck5HVHZjaE9NM3JaY3lwbFJBRTA1WFRTQzZOeFVJNHBxR1U3ZTg0V216L3FwZ3RWWHZqTXdiRDNYOEhBSlZFNUd0UUNnQUE="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:41Z",
+                "labels": {
+                    "modifiedAt": "1797207281",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "2"
+                },
+                "name": "sh.helm.release.v1.r.v2",
+                "namespace": "e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed",
+                "resourceVersion": "1717553",
+                "uid": "881a331d-fcdb-4560-a8d8-757b2a243553"
+            },
+            "type": "helm.sh/release.v1"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:14:41.779 $ .bin/helm-pr1 rollback r 1 --namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 0.2s]
+Rollback was a success! Happy Helming!
+
+
+00:14:41.976 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed -l owner=helm,name=r -o json
+[exit 0, 0.0s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLzZSV2YzT2JPaGI5S2hxOWYwMENja2hyWnQ0ZnhxL0dwUG5ScEFuWXJOKzgwYStBWWlGcGtMRGpaUHpkZHlCMmtyYTczV21Yd1ROSXV2ZmNjNjdSUWM5UTRackRDRFp3QUlXNjF6QjZodmVpc2U0ZnhvM1VXODVnQkpHUFRyMEFlY0h3TmhoRndVbDBFaHo1dytBRWZmRDhNUEo5T0lBUy8zSUs0NVkyd2ppaEZZeGdxcXpEVWdLcWF5TzU0M0FBcmNPdXRUQ0N0alc4c1p4eEJuY0RTQ3ZjdUk1bnpSMW0yT0h1ZVM5ampUeXNsSGJZY1FZSGNNMGIrd0x2SHdWSFB4YTlDVTdCR29FZUVXeUVxMERaNk5hQVBZYlF5Z0lQMUsxMVlLT2IxVXVJa1ZnbzRIa2JMTndBTlB5QlU3Y2YvcWtieHB1K05EWWllNjIrUm4xcHd4WGppZ3B1WWZTdlY4NjJKZitSYXNPTnRzTHBaZ3NqZUM4a2o0NlBlNmIyK0NXRksweGsxMjNYdEh6MzkyNEFwYVlyR0tsV3lnRjB2RFlTdTI5cnZVNGVZMk9PdHJpV0hiRytoekRkeHZtRmlCOXdNdDJ5U1R6RTh4dWRKbXhMaHRrbVRhWXRxVWYrWW41akNBcWYwb2xmVWxTdFdmNjRTbWRzVFd0Yk1pUjlQSWszSkprYUlzYnVmTTRxUEwvK3ZKakhKcXV6TFVWeVRSNTB1WmpIRzdvZG9ZdHIwK0E4WEYySitGTXhqeTBaU2xma29UK3BBOG1TNldveHY2bXVTbDJtU1ZpUi9PNDBuY1VWcmJPV1RZS0t6c2FmMDBsY2tUcGNzMlRxNDN6VTBpZjlPWjJNeXpTcEpFbjhscUp5VGV2c2lReXo3UUxkdVdKNHRtYno4V21hVERkMGJKNW9rajMwK0xNelNaTkhzMERUcHlzeGZweUljVWxSWm92ODBpZkQ5TFFicDVQWUxlWTNEL2pUWTdXb00wdWZkTW5SZEVQLzBpVk5wdHVPOTNrKzNkQ1ozL0h5aXp6byt1QVh0d2RPMzJtYTlKaDJrWjlKTXJzNFRXZXUwL1NkeG5pMHIvM0c5U1hQTCtabkR1ZGh4Uks1Sml1MlhlU1g4aTdKdGpnZnJlNVE5a0JRdU9vNFhveGZjN281ZjVITHRwaWZQYjFoZFQrL0pQWFVGYmU2WkNnVEUzR1k3L01NeWFlcVcrTkRXNTdMb2lLelROSnQrREwvTlI3ZFg3L0hHcGM0RDZvQ1pkY3NmN1IzeWNqaS9ESzhFdkZac1FyWGJCcHZpL21sSk9yNjgvbFgzMDNxNlFabmhhVHEwaEIwY3ByT0ZvK1QyaGxTWDUrbW55N1hwQzVNNFFjVkhSdFh6RytxSXBuNmk3Nm5jYnZJQTNrbDRzMWlmdGJodVNKSi80OTM0cVppeVZRczVwZHlVbmZQbjdyLzVJR2dZRU5RMk9GL0UzTi9yZitFQTFocjVrVE5EMzduanp6MDRSWU5JelNNL0k5SHdRZi81Q1JFdzQrZWY5SlozdTd2QVZ4ajJYWmI4aG1LR3BkZHBpcUZlb3lDSS9UQnc5SUkxVHRmUzdxUVVtcUNKWXllZDRPZmhPOTJBMmhweFd0ODJQb3ZvemR5dnU4SFhuL2YrbjdVM3dVYzlKNWlEem5mU1FuNmFCUkVZUmlGSDQ5R295QThHUTNEdlhudkJyREdTdHh6NjJBRVBjOWJxai9BVjkwMmxFZmd2UWUvTTZ6ak4rK3hMZW05WjZuZVhESUM2MkNwVmtLeENFeTB1aGZsQlRaTGRmRDRhS2tBNkV3c0FvMW5XOUlOMzdsMHZ3eEF4V1Y5Wkt2amh0dWVqTmZiZVFSc1MvcW5wWHJGNnI0elduSGwrdFdlNWxJdDFjKzAvR2lldnlmQTRJWXI1N0ZmRk5HaEVHejVYZ1I0ZmlmaHNMYjdIUTEvZ094L2ZnTnRwVnZKL3N0WDhOczJZR1BzOFZzdi91b1BCVFZYN21mTndNYjhXamY2QkdzNDdlTWFicVNnMkVZZzZJYVdTMDZkYnZZWU5YYTBPc2VFU3h1Qloyek0rN0s3THViUWxrUENlNTdkSlgrV0RNQXJqKzV5dkttRjZrVWtEYWI4QzIrRVpsODUxWXJaQ1BpSE9LcVZ3MEx4eHI2bUF1RHQyN0xoNUcwU2dINzNSK0NIemY5RHpKZFd5aTlhQ3JxTlFIcC9xZDJYaHR1KzkwdjEvcFFSRFBvamdUV1lkbnVlSSs2Wkp2RFd5T3RmQks4MVpZTVo5eG90SmNGMDViVkt2SnpRUE50U3l2ZG5IQ08zLzlUY1Zibzc4MW1MNGU3ZkF3Q2VFRXBUVWdvQUFBPT0="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:41Z",
+                "labels": {
+                    "modifiedAt": "1797207281",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "superseded",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.r.v1",
+                "namespace": "e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed",
+                "resourceVersion": "1717552",
+                "uid": "33233afb-30a6-42be-ab63-a5f7f31a6cc3"
+            },
+            "type": "helm.sh/release.v1"
+        },
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLzZSV2YyK2p1QmI5S3BiMzM5Q0NFOUlKMHY0UnNoTkNweittblJZU1hsWXIyN2pneHRnV05rblRLdC85Q1pxMG1abjN1dHBaUkNSczMzdnVPVGY0NEJjb2NjVmdBR3ZZZzF3K0tCaTh3QWRlRy90WHpyUlFXNWJEQUNJWERSMFBPVjcvemhzRjNpQVllQ2R1M3h1Z004ZjFBOWVGUFNqdzM2Y012Y0haV2Y4dEpXZUcxbHhicmlRTTRMMHVhcHd6UUZXbEJiTU05cUN4MkRZR0J0QTBtdFdHNVN5SHV4NmtKYTV0eTdOaUZ1Zlk0dlo1TDJPTkhDeWxzdGl5SFBiZ210WG1GZDQ5OFU1K0xucnJEY0VhZ1E0UmJMZ3RRVkdyUm9NOUJsZlNBQWRVamJGZ28rclZhNGdXbUV2Z09Cdk1iUS9VN0pGUnV4LytydXFjMVYxcHJIbnlWbjJOdXRLYXlaeEp5cG1Cd1gvZU9KdUcvRStxTmRQS2NLdnFMUXpnQXhjc09EM3RtSnJUMXhRbU1SRnR0MjNkc04yZnV4NFVpcTVnSUJzaGV0Q3lTZ3RzdjYvMU5ubUt0VDdaNGtxMHhMb2V3bmdicHBjOGZNVFJkSnRQd2o2ZTM2bzR5cmVrbjJ6aWFOcVFhdVF1NXJlYUlQODVucmdGUmVVNlQ1OVc4U3hmMDhvVU9SSXVub1FiRWswMTRXTjdNYzlMUEwvNXNwaUhPcW1TTFVWaVRSNVZzWmlIRzdvZG9jc2JYZVBVWDEzejhITTJEdzNwQzV1bHZqdXBQSkZIMDlWaWZsdGVGNnFJSTc4azZmMHdub1VsclpJbW4zZ2xuWTIveEpPd0pKVy96cU9waTlOUlE1L1ZsM2d5THVLb0ZDUnlHNHFLTmEyU1o5SlB0Z3QwYjdQKytUcWZqNGR4Tk4zUXNYNm1VZkxZNGMvT0JZMmU5QUpObjYvNStHbkN4d1ZGaWNuU0s1ZjA0MkU3amllaFhjeHZIL0hucDNKUkpZWStxNEtoNlliK29Rb2FUYmN0NzR0MHVxRXp0K1hsWnFuWDlzSE43ZzZjZnRBMDZURE5JajBYWkhZNWpHZTIxZlNEeG5DMHIvM085VFhQemVibkZxZCttVWRpVFZiNWRwRmVpZnNvMmVKMHRMcEh5U05CL3FybGVEbCt5Mm5uM0VVcW1teCsvdnlPMWY3Y2dsUlRtOTJwSWtjSm4vRERmSmVuU1RxVjdScnJtK0pDWkNXWkpZSnUvZGY1YitIbzRlWVlhMXpnMUNzemxOems2Wk81ajBZR3AxZitOUS9QczVXL3pxZmhOcHRmQ1NKdnZseDhjKzJrbW01d2tna3FyelJCZzJFOFd6eE5LcXRKZFRPTVAxK3RTWlhwelBWS090WTJtOStXV1RSMUYxMVB3MmFSZXVLYWg1dkYvTHpGczFrVS80dDM0cmJNb3lsZnpLL0VwR3FmUDdmL3lTTkIzb1lndjhYL0x1YmhSdjBPZTdCU3VlVVZPL2lkTzNMUTJSM3FCNmdmdUo5T3ZETjNNUEJSLzVQakRsckwyLzNaZzJzc21uWkx2a0JlNGFMTmxBV1hUNEYzZ3M0Y0xEU1huZk0xcEEwcGhDSll3T0JsMS9zZ2ZMZnJRVU5MVnVIRDFuOGR2Wk56WGRkenV2dk9kWVB1em1Ddjh4Unp5UGxCaXRkRkl5L3cvY0QvZERJYWVmNWcxUGYzNXIzcndRcEwvc0NNaFFGMEhHY3Bmd1BmVkZOVEZvQmpEejR5ck5OMzd6RU42YnhuS2Q5ZE1nQnJieWxYWE9ZQm1DajV3SXRMckpmeTRQSEJVZ0xRbWxnQWFzYzBwQjBldVhTM0RFREpSSFZpeXRPYW1ZNk0wOWw1QUV4RHVxZWxmTU5xdnpOS01tbTcxWTdtVWk3bFIxcCtOczlmRTZCeHphUjE4bjhvb2tVaDJMQzlDUEJ5Sk9Hd3R2c1ZEYitCNUcrL2dhWlVqY2ovejFmdyt6WmdyYzNwZXkvKzZBNEZGWlAybzJaZ3JmOVpON29Fb3hudDRtcW1CYWZZQk1Ccmg0WUpScTJxOXhnVnRyUzh3SVFKRTRBWHJQVngyVjBiYzJqTEllR1laM3VKajVJQmVPUFJYcGJWRlplZGlLakdsSDFsTlZmNU4wYVZ6RTBBM0VNY1ZkSmlMbGx0M2xJQmNQWnQyVER5UGdsQXQvc0Q4TlBtL3lubWF5UEVWeVU0M1FZZ2ZyaFM5bXZOVE5mN3BUdytaYUJlZHlRd0d0TjJ6elBFSEYxN3pobzUzWXZnTksvSE1hZFdRaEJNVjA0anVUUVdDK0dZaGxLMlArTm9zZjJyWXJaVTdablBHQXgzL3gwQUU1d3lrRklLQUFBPQ=="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:41Z",
+                "labels": {
+                    "modifiedAt": "1797207281",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "superseded",
+                    "version": "2"
+                },
+                "name": "sh.helm.release.v1.r.v2",
+                "namespace": "e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed",
+                "resourceVersion": "1717564",
+                "uid": "881a331d-fcdb-4560-a8d8-757b2a243553"
+            },
+            "type": "helm.sh/release.v1"
+        },
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLzZSV2YyK2p1QmI5S3BiMzM5Q0NFem9UcFAwalpDZUVUbjlNT3kwa3ZLeEd0bkhCamJFdGJFalRLdC85Q1pxa25abDlzOXA5aUVqWXZ1ZmNjMi93d1M5UTRvckJBTlp3QUxsOFVEQjRnUSs4TnZaYnpyUlFXNWJEQUNJWG5Ua2VjcnpoblRjT3ZGRXc4azdjb1RkQ0h4elhEMXdYRHFEQWZ3LzVpRVlqLyt3SXlabWhOZGVXS3drRGVLdUVJSml1Z1ZYQWd3Tm9MTGFOZ1FFOGtnNWd2WS81VnJPV214N243UWFRbHJpMm5mQ0tXWnhqaTd2bmZWMHRjckNVeW1MYk03U3Nmc1ZCOThRNytRc1YzaGxvRWVnWndZYmJFaFMxYWpUWWMzQWxEWEJBMVJnTE5xcGV2NFpvZ2JrRWpyUEIzQTVBelI0WnRmdmg3NnJPV2Qybnhwb254K3d0NmxOckpuTW1LV2NHQnY4NWFqWU4rVXVwTmRQS2NLdnFMUXpnQXhjc09EM3RsWnJUVndpVG1JaXUvYlp1Mk83UDNRQUtSZGN3a0kwUUEyaFpwUVcyMytjNlRwNWlyVSsydUJLZHNMNkhNTjZHNlNVUEgzRTAyK2JUY0lnWHR5cU84aTBaSnBzNG1qV2tHcnZMeGEwbXlIK09wMjVCVWRubTZkTTZudWN0clV5UkkrSGlhYmdoMFV3VFByRVhpN3pFaTV2UHkwV29reXJaVWlSYThxaUs1U0xjME8wWVhkN29HcWYrK3BxSG43SkZhTWhRMkN6MTNXbmxpVHlhclplTDIvSzZVRVVjK1NWSjc4L2llVmpTS21ueXFWZlMrZVJ6UEExTFV2bHRIczFjbkk0Yitxdyt4OU5KRVVlbElKSGJVRlMwdEVxZXlURFpMdEc5ellibmJiNlluTVhSYkVNbitwbEd5V1BQUHo4WE5IclNTelI3dnVhVHB5bWZGQlFsSmt1dlhES016N3B4UEEzdGNuSDdpRDg5bGNzcU1mUlpGUXpOTnZRUFZkQm90dTEwWDZTekRaMjduUzQzUzcydUQyNTJkOUQwUTAzVG50TXMwM05CNXBkbjhkeDJOZjFRWXpqZTUzN1Qrb3B6czhXNXhhbGY1cEZveVRyZkx0TXJjUjhsVzV5TzEvY29lU1RJWDNjYUx5ZEhURGZuTGxQUlpJdno1emV1N3VjV3BKclo3RTRWT1VyNGxCL21lNXdtNlV4MmEyeG9pZ3VSbFdTZUNMcjFYK2UvaHVPSG0vZGNrd0tuWHBtaDVDWlBuOHg5TkRZNHZmS3ZlWGllcmYwMm40WGJiSEVsaUx6NWZQSFZ0ZE5xdHNGSkpxaTgwZ1NOenVMNThtbGFXVTJxbTdQNDAxVkxxa3hucmxmU2liYlo0cmJNb3BtNzdIc2FOc3ZVRTljODNDd1g1eDJmemFMNC8zZ25ic3M4bXZIbDRrcE1xKzc1VS9lZlBCTGtiUWp5Ty83dlloNXUxTzl3QUN1VlcxNnhnd0c2WXdkOXVFUERBQTBEOStPSjk4RWRqWHcwL09pNG84NERkMzhPWUl0RjAyM0pGOGdyWEhSSVdYRDVGSGduNklPRGhlYVNkVzdZa0M2a0VJcGdBWU9YM2VBWDRidmRBQnBhc2dvZnR2N3I2RTJjNjdxZTA5OTNyaHYwZHdZSHZhZVlBK2FIVXJ3K0dubUI3d2YreDVQeDJQTkg0NkcvZC9QZEFGWlk4Z2RtTEF5ZzR6Z3IrUnY0cXBxYXNnQzg5K0IzaG5YNjVqMm1JYjMzck9TYlN3YWc5Vlp5eldVZWdLbVNEN3k0eEhvbER4NGZyQ1FBbllrRm9IWk1RN3JoTzVmdWx3RW9tYWhPVEhsYU05T0xjWG83RDRCcFNQKzBra2N1cWlxdEpKTzJYKzFscnVSSy9xcVduODN6M3hXZ2NjMmtkZkovV0VUSFFyQmgreUxBeTdzU0RtdTdmMVBEYnlENTIyK2dLVlVqOHYveEZmeStEVmhyYy9yV2l6LzZEM3JGcFAxVk03RFcvNndiUGNCb1J2dTRtbW5CS1RZQjhMcWhZWUpScStvOVI0VXRMUzh3WWNJRTRBVnIvVDd0cm9zNXRPVUFlSyt6dThTdndBQWNkWFNYWlhYRlpWOUVWR1BLdnJDYXEvd3JvMHJtSmdEdUlZNHFhVEdYckRaSEtBRE92aTBiUnQ0bUFlaDNmd0IrMnZ3L3hYeHBoUGlpQktmYkFNUVBWOHArcVpucGU3K1M3MDhadzBGL0pEQWEwMjdQTThRY1hYdE9pNXorUlhBYVhkUTRaODdoRE9ZMGtrdGpzUkNPYVNobCt6T09GdHR2RmJPbDZnNkJ4bUM0Kys4QTRnTFVFbU1LQUFBPQ=="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:41Z",
+                "labels": {
+                    "modifiedAt": "1797207281",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "3"
+                },
+                "name": "sh.helm.release.v1.r.v3",
+                "namespace": "e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed",
+                "resourceVersion": "1717565",
+                "uid": "4679c7e7-12e2-45ea-b1aa-b5cecb16a52c"
+            },
+            "type": "helm.sh/release.v1"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:14:42.021 $ .bin/helm-pr1 uninstall r --namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 0.3s]
+release "r" uninstalled
+
+
+00:14:43.326 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed --wait=false
+[exit 0, 0.1s]
+namespace "e2e-pr1-v2-chart-upgrade-rollback-uninstall-succeed" deleted
+
+

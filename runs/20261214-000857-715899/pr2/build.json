@@ -1,0 +1,34 @@
+{
+  "tier": "pr2",
+  "commits": {
+    "feat/hip-0025-v3-resource-groups": "dce6468a3fe5bec46e7e15462ea2f2ca7ac062b0"
+  },
+  "wiring": [
+    {
+      "name": "base",
+      "file": "wiring/0001-base-chart-v3-lifecycle.patch",
+      "sha256": "63b3cf9459792ad16810b581a6a5e76d606056a71663929bcc6be68e442c350d"
+    },
+    {
+      "name": "ordered",
+      "file": "wiring/0002-ordered-overlay.patch",
+      "sha256": "d040d30b9482618d74114338cce11571048cc3dd6d0ce2972f8795c3f79c257f"
+    },
+    {
+      "name": "template",
+      "file": "wiring/0004-template-order-overlay.patch",
+      "sha256": "658e2a90622771a686eac81e92885c745fd326450fd9e9a8c18a4e92e324eaa9"
+    }
+  ],
+  "base": "3d66be15b64b1b07483b4e3a10a4f0cdbee2cc13",
+  "tree_head": "6612783407fb689121bc4a788e2c0eed0645b5b7",
+  "tree": "afeda988a8eef2b10d14b45e27bed323e83dedb9",
+  "version": "v4.3+g6612783",
+  "binary": ".bin/helm-pr2",
+  "binary_sha256": "369bc939451486f42c726a8036011bd6e0ab11347155da2acf4e9592cc235c46",
+  "go": "go1.27.3",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "build_seconds": 9.2,
+  "rebuilt": true
+}

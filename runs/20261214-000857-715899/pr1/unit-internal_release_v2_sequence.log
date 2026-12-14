@@ -1,0 +1,403 @@
+$ go test -list . ./internal/release/v2/sequence/
+TestBuild_NilChart_FlatPlan
+TestBuild_EmptyChart
+TestBuild_NoAnnotations_SingleFlatBatch
+TestBuild_NestedSubcharts_ThreeLevels
+TestBuild_SubchartDependencyOrder
+TestBuild_IndependentSubchartsShareAStage
+TestBuild_Aliases_RealPipeline
+TestBuild_SubchartCycle_Fatal
+TestBuild_UnknownDependsOnRef_Fatal
+TestBuild_EveryManifestExactlyOnce
+TestBuild_Deterministic
+TestBuild_UndeclaredSubchartWarnedAndPlaced
+TestBuild_StructuralWalk_StorageDecodedNested
+TestBuild_ParentDependsOnResolved
+TestBuild_DeclaredAPIVersionRejected
+TestGroupManifestsByDirectSubchart
+TestGroupManifestsByDirectSubchart_Nested
+TestFindSubchart
+TestParseStoredManifests
+TestPlanReverse
+TestPlanReverse_KeepsStageBoundaries
+TestDisplayPath
+TestPackageImportPurity
+TestPlanRecord_JSONRoundTripLossless
+TestPlanRecord_RestoreIntegrity
+TestRecoverPlan_PersistedNestedOrderSurvivesCodec
+TestRecoverPlan_FallsBackToBuild
+ok  	helm.sh/helm/v4/internal/release/v2/sequence	0.202s
+
+$ go test -json -count=1 ./internal/release/v2/sequence/
+{"Time":"2026-12-13T19:09:18.781464-05:00","Action":"start","Package":"helm.sh/helm/v4/internal/release/v2/sequence"}
+{"Time":"2026-12-13T19:09:18.942782-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan"}
+{"Time":"2026-12-13T19:09:18.942876-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan","Output":"=== RUN   TestBuild_NilChart_FlatPlan\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.942918-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan","Output":"=== PAUSE TestBuild_NilChart_FlatPlan\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.942922-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan"}
+{"Time":"2026-12-13T19:09:18.942959-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart"}
+{"Time":"2026-12-13T19:09:18.942983-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart","Output":"=== RUN   TestBuild_EmptyChart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.942999-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart","Output":"=== PAUSE TestBuild_EmptyChart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart"}
+{"Time":"2026-12-13T19:09:18.943014-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch"}
+{"Time":"2026-12-13T19:09:18.943018-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch","Output":"=== RUN   TestBuild_NoAnnotations_SingleFlatBatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943026-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch","Output":"=== PAUSE TestBuild_NoAnnotations_SingleFlatBatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943028-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch"}
+{"Time":"2026-12-13T19:09:18.94303-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels"}
+{"Time":"2026-12-13T19:09:18.943032-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels","Output":"=== RUN   TestBuild_NestedSubcharts_ThreeLevels\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943035-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels","Output":"=== PAUSE TestBuild_NestedSubcharts_ThreeLevels\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943038-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels"}
+{"Time":"2026-12-13T19:09:18.943044-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder"}
+{"Time":"2026-12-13T19:09:18.943047-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder","Output":"=== RUN   TestBuild_SubchartDependencyOrder\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943049-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder","Output":"=== PAUSE TestBuild_SubchartDependencyOrder\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94305-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder"}
+{"Time":"2026-12-13T19:09:18.943051-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage"}
+{"Time":"2026-12-13T19:09:18.943052-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage","Output":"=== RUN   TestBuild_IndependentSubchartsShareAStage\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943056-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage","Output":"=== PAUSE TestBuild_IndependentSubchartsShareAStage\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943058-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage"}
+{"Time":"2026-12-13T19:09:18.943064-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline"}
+{"Time":"2026-12-13T19:09:18.943066-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline","Output":"=== RUN   TestBuild_Aliases_RealPipeline\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943072-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline","Output":"=== PAUSE TestBuild_Aliases_RealPipeline\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943074-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline"}
+{"Time":"2026-12-13T19:09:18.943076-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal"}
+{"Time":"2026-12-13T19:09:18.943078-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal","Output":"=== RUN   TestBuild_SubchartCycle_Fatal\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94308-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal","Output":"=== PAUSE TestBuild_SubchartCycle_Fatal\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943083-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal"}
+{"Time":"2026-12-13T19:09:18.943084-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal"}
+{"Time":"2026-12-13T19:09:18.943089-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal","Output":"=== RUN   TestBuild_UnknownDependsOnRef_Fatal\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943097-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal","Output":"=== PAUSE TestBuild_UnknownDependsOnRef_Fatal\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.9431-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal"}
+{"Time":"2026-12-13T19:09:18.943101-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce"}
+{"Time":"2026-12-13T19:09:18.943102-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce","Output":"=== RUN   TestBuild_EveryManifestExactlyOnce\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943103-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce","Output":"=== PAUSE TestBuild_EveryManifestExactlyOnce\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943104-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce"}
+{"Time":"2026-12-13T19:09:18.943105-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic"}
+{"Time":"2026-12-13T19:09:18.943106-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic","Output":"=== RUN   TestBuild_Deterministic\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943108-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic","Output":"=== PAUSE TestBuild_Deterministic\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943109-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic"}
+{"Time":"2026-12-13T19:09:18.943113-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced"}
+{"Time":"2026-12-13T19:09:18.943115-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced","Output":"=== RUN   TestBuild_UndeclaredSubchartWarnedAndPlaced\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94312-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced","Output":"=== PAUSE TestBuild_UndeclaredSubchartWarnedAndPlaced\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943121-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced"}
+{"Time":"2026-12-13T19:09:18.943129-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested"}
+{"Time":"2026-12-13T19:09:18.94313-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested","Output":"=== RUN   TestBuild_StructuralWalk_StorageDecodedNested\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943131-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested","Output":"=== PAUSE TestBuild_StructuralWalk_StorageDecodedNested\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943132-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested"}
+{"Time":"2026-12-13T19:09:18.943133-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved"}
+{"Time":"2026-12-13T19:09:18.943134-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved","Output":"=== RUN   TestBuild_ParentDependsOnResolved\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943135-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved","Output":"=== PAUSE TestBuild_ParentDependsOnResolved\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943137-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved"}
+{"Time":"2026-12-13T19:09:18.94314-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected"}
+{"Time":"2026-12-13T19:09:18.943141-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected","Output":"=== RUN   TestBuild_DeclaredAPIVersionRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943143-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected","Output":"=== PAUSE TestBuild_DeclaredAPIVersionRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943144-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected"}
+{"Time":"2026-12-13T19:09:18.943145-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart"}
+{"Time":"2026-12-13T19:09:18.943161-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart","Output":"=== RUN   TestGroupManifestsByDirectSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943185-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart","Output":"=== PAUSE TestGroupManifestsByDirectSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943187-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart"}
+{"Time":"2026-12-13T19:09:18.943191-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested"}
+{"Time":"2026-12-13T19:09:18.943193-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested","Output":"=== RUN   TestGroupManifestsByDirectSubchart_Nested\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943194-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested","Output":"=== PAUSE TestGroupManifestsByDirectSubchart_Nested\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943195-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested"}
+{"Time":"2026-12-13T19:09:18.943218-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart"}
+{"Time":"2026-12-13T19:09:18.94322-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart","Output":"=== RUN   TestFindSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943228-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart","Output":"=== PAUSE TestFindSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94323-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart"}
+{"Time":"2026-12-13T19:09:18.943231-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests"}
+{"Time":"2026-12-13T19:09:18.943233-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests","Output":"=== RUN   TestParseStoredManifests\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943235-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests","Output":"=== PAUSE TestParseStoredManifests\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943237-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests"}
+{"Time":"2026-12-13T19:09:18.943243-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse"}
+{"Time":"2026-12-13T19:09:18.943245-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse","Output":"=== RUN   TestPlanReverse\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943246-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse","Output":"=== PAUSE TestPlanReverse\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943247-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse"}
+{"Time":"2026-12-13T19:09:18.943248-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries"}
+{"Time":"2026-12-13T19:09:18.943249-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries","Output":"=== RUN   TestPlanReverse_KeepsStageBoundaries\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943293-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries","Output":"=== PAUSE TestPlanReverse_KeepsStageBoundaries\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943299-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries"}
+{"Time":"2026-12-13T19:09:18.9433-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath"}
+{"Time":"2026-12-13T19:09:18.943303-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath","Output":"=== RUN   TestDisplayPath\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943306-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath","Output":"=== PAUSE TestDisplayPath\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943308-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath"}
+{"Time":"2026-12-13T19:09:18.943311-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity"}
+{"Time":"2026-12-13T19:09:18.943312-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity","Output":"=== RUN   TestPackageImportPurity\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943351-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity","Output":"=== PAUSE TestPackageImportPurity\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943357-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity"}
+{"Time":"2026-12-13T19:09:18.943359-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless"}
+{"Time":"2026-12-13T19:09:18.943361-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless","Output":"=== RUN   TestPlanRecord_JSONRoundTripLossless\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943367-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless","Output":"=== PAUSE TestPlanRecord_JSONRoundTripLossless\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94337-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless"}
+{"Time":"2026-12-13T19:09:18.943371-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity"}
+{"Time":"2026-12-13T19:09:18.943372-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity","Output":"=== RUN   TestPlanRecord_RestoreIntegrity\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943374-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity","Output":"=== PAUSE TestPlanRecord_RestoreIntegrity\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943375-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity"}
+{"Time":"2026-12-13T19:09:18.943386-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec"}
+{"Time":"2026-12-13T19:09:18.943387-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec","Output":"=== RUN   TestRecoverPlan_PersistedNestedOrderSurvivesCodec\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94339-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec","Output":"=== PAUSE TestRecoverPlan_PersistedNestedOrderSurvivesCodec\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943391-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec"}
+{"Time":"2026-12-13T19:09:18.943399-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild"}
+{"Time":"2026-12-13T19:09:18.9434-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild","Output":"=== RUN   TestRecoverPlan_FallsBackToBuild\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943402-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild","Output":"=== PAUSE TestRecoverPlan_FallsBackToBuild\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943403-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild"}
+{"Time":"2026-12-13T19:09:18.943404-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan"}
+{"Time":"2026-12-13T19:09:18.943405-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan","Output":"=== CONT  TestBuild_NilChart_FlatPlan\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943406-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected"}
+{"Time":"2026-12-13T19:09:18.943407-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected","Output":"=== CONT  TestBuild_DeclaredAPIVersionRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943409-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal"}
+{"Time":"2026-12-13T19:09:18.943409-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal","Output":"=== CONT  TestBuild_SubchartCycle_Fatal\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943423-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan","Output":"--- PASS: TestBuild_NilChart_FlatPlan (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943425-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NilChart_FlatPlan","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943447-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild"}
+{"Time":"2026-12-13T19:09:18.943449-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild","Output":"=== CONT  TestRecoverPlan_FallsBackToBuild\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943541-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage"}
+{"Time":"2026-12-13T19:09:18.943547-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage","Output":"=== CONT  TestBuild_IndependentSubchartsShareAStage\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943552-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries"}
+{"Time":"2026-12-13T19:09:18.943553-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries","Output":"=== CONT  TestPlanReverse_KeepsStageBoundaries\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943568-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced"}
+{"Time":"2026-12-13T19:09:18.943576-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced","Output":"=== CONT  TestBuild_UndeclaredSubchartWarnedAndPlaced\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943582-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal","Output":"--- PASS: TestBuild_SubchartCycle_Fatal (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943585-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartCycle_Fatal","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943587-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic"}
+{"Time":"2026-12-13T19:09:18.943589-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic","Output":"=== CONT  TestBuild_Deterministic\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943591-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage","Output":"--- PASS: TestBuild_IndependentSubchartsShareAStage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943593-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_IndependentSubchartsShareAStage","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943605-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder"}
+{"Time":"2026-12-13T19:09:18.943606-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder","Output":"=== CONT  TestBuild_SubchartDependencyOrder\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943608-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced","Output":"--- PASS: TestBuild_UndeclaredSubchartWarnedAndPlaced (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94361-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UndeclaredSubchartWarnedAndPlaced","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943635-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels"}
+{"Time":"2026-12-13T19:09:18.943638-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels","Output":"=== CONT  TestBuild_NestedSubcharts_ThreeLevels\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943642-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder","Output":"--- PASS: TestBuild_SubchartDependencyOrder (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943644-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_SubchartDependencyOrder","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943647-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart"}
+{"Time":"2026-12-13T19:09:18.943648-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart","Output":"=== CONT  TestFindSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94365-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved"}
+{"Time":"2026-12-13T19:09:18.943657-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved","Output":"=== CONT  TestBuild_ParentDependsOnResolved\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943659-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic","Output":"--- PASS: TestBuild_Deterministic (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943661-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Deterministic","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943662-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec"}
+{"Time":"2026-12-13T19:09:18.943663-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec","Output":"=== CONT  TestRecoverPlan_PersistedNestedOrderSurvivesCodec\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943667-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline"}
+{"Time":"2026-12-13T19:09:18.943668-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline","Output":"=== RUN   TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94367-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries","Output":"--- PASS: TestPlanReverse_KeepsStageBoundaries (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943672-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse_KeepsStageBoundaries","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943673-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels","Output":"--- PASS: TestBuild_NestedSubcharts_ThreeLevels (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943676-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NestedSubcharts_ThreeLevels","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.943689-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless"}
+{"Time":"2026-12-13T19:09:18.94369-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless","Output":"=== CONT  TestPlanRecord_JSONRoundTripLossless\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943701-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline"}
+{"Time":"2026-12-13T19:09:18.943703-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline","Output":"=== CONT  TestBuild_Aliases_RealPipeline\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943704-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal"}
+{"Time":"2026-12-13T19:09:18.943705-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal","Output":"=== CONT  TestBuild_UnknownDependsOnRef_Fatal\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943708-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline","Output":"=== PAUSE TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.943709-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline"}
+{"Time":"2026-12-13T19:09:18.9441-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent"}
+{"Time":"2026-12-13T19:09:18.944118-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent","Output":"=== RUN   TestBuild_ParentDependsOnResolved/annotation_absent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944129-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested"}
+{"Time":"2026-12-13T19:09:18.944131-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested","Output":"=== CONT  TestBuild_StructuralWalk_StorageDecodedNested\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944137-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch"}
+{"Time":"2026-12-13T19:09:18.944138-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch","Output":"=== CONT  TestBuild_NoAnnotations_SingleFlatBatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944255-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart"}
+{"Time":"2026-12-13T19:09:18.944263-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart","Output":"=== CONT  TestBuild_EmptyChart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944267-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1"}
+{"Time":"2026-12-13T19:09:18.94427-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1","Output":"=== RUN   TestBuild_DeclaredAPIVersionRejected/chart_v1\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944272-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity"}
+{"Time":"2026-12-13T19:09:18.944273-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity","Output":"=== CONT  TestPackageImportPurity\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944547-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath"}
+{"Time":"2026-12-13T19:09:18.944555-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath","Output":"=== CONT  TestDisplayPath\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94456-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias"}
+{"Time":"2026-12-13T19:09:18.944562-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias","Output":"=== RUN   TestFindSubchart/underlying_name_without_alias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94458-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias","Output":"=== PAUSE TestFindSubchart/underlying_name_without_alias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944585-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias"}
+{"Time":"2026-12-13T19:09:18.944587-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested"}
+{"Time":"2026-12-13T19:09:18.944588-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested","Output":"=== CONT  TestGroupManifestsByDirectSubchart_Nested\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94459-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse"}
+{"Time":"2026-12-13T19:09:18.944602-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse","Output":"=== CONT  TestPlanReverse\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944604-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart"}
+{"Time":"2026-12-13T19:09:18.944606-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart","Output":"=== CONT  TestGroupManifestsByDirectSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944607-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests"}
+{"Time":"2026-12-13T19:09:18.944609-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests","Output":"=== CONT  TestParseStoredManifests\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944611-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce"}
+{"Time":"2026-12-13T19:09:18.944612-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce","Output":"=== CONT  TestBuild_EveryManifestExactlyOnce\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944613-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity"}
+{"Time":"2026-12-13T19:09:18.944614-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity","Output":"=== CONT  TestPlanRecord_RestoreIntegrity\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944617-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal","Output":"--- PASS: TestBuild_UnknownDependsOnRef_Fatal (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94462-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_UnknownDependsOnRef_Fatal","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944623-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline","Output":"--- PASS: TestBuild_Aliases_RealPipeline (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944624-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_Aliases_RealPipeline","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944625-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless","Output":"--- PASS: TestPlanRecord_JSONRoundTripLossless (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944626-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_JSONRoundTripLossless","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944627-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested","Output":"--- PASS: TestGroupManifestsByDirectSubchart_Nested (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944629-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart_Nested","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.94463-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/recovers_source_paths_and_preserves_positional_fallbacks"}
+{"Time":"2026-12-13T19:09:18.944631-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/recovers_source_paths_and_preserves_positional_fallbacks","Output":"=== RUN   TestParseStoredManifests/recovers_source_paths_and_preserves_positional_fallbacks\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944633-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested","Output":"--- PASS: TestBuild_StructuralWalk_StorageDecodedNested (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944635-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_StructuralWalk_StorageDecodedNested","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944636-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch","Output":"--- PASS: TestBuild_NoAnnotations_SingleFlatBatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944637-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_NoAnnotations_SingleFlatBatch","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944638-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart","Output":"--- PASS: TestBuild_EmptyChart (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944639-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EmptyChart","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.94464-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse","Output":"--- PASS: TestPlanReverse (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944642-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanReverse","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944643-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record"}
+{"Time":"2026-12-13T19:09:18.944644-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record","Output":"=== RUN   TestRecoverPlan_FallsBackToBuild/nil_record\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944645-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record","Output":"=== PAUSE TestRecoverPlan_FallsBackToBuild/nil_record\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944646-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record"}
+{"Time":"2026-12-13T19:09:18.944675-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index"}
+{"Time":"2026-12-13T19:09:18.944678-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index","Output":"=== RUN   TestRecoverPlan_FallsBackToBuild/bad_manifest_index\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944681-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index","Output":"=== PAUSE TestRecoverPlan_FallsBackToBuild/bad_manifest_index\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944682-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index"}
+{"Time":"2026-12-13T19:09:18.944688-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1","Output":"=== PAUSE TestBuild_DeclaredAPIVersionRejected/chart_v1\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94469-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1"}
+{"Time":"2026-12-13T19:09:18.944693-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2"}
+{"Time":"2026-12-13T19:09:18.944694-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2","Output":"=== RUN   TestBuild_DeclaredAPIVersionRejected/chart_v2\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944698-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath","Output":"--- PASS: TestDisplayPath (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944722-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestDisplayPath","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944731-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent","Output":"=== PAUSE TestBuild_ParentDependsOnResolved/annotation_absent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944744-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent"}
+{"Time":"2026-12-13T19:09:18.944746-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline"}
+{"Time":"2026-12-13T19:09:18.944747-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline","Output":"=== CONT  TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94475-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias"}
+{"Time":"2026-12-13T19:09:18.944751-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias","Output":"=== RUN   TestFindSubchart/effective_alias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944753-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias","Output":"=== PAUSE TestFindSubchart/effective_alias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944754-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias"}
+{"Time":"2026-12-13T19:09:18.944782-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent"}
+{"Time":"2026-12-13T19:09:18.944794-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent","Output":"=== RUN   TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944805-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range"}
+{"Time":"2026-12-13T19:09:18.944807-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range","Output":"=== RUN   TestPlanRecord_RestoreIntegrity/index_out_of_range\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944811-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch"}
+{"Time":"2026-12-13T19:09:18.944812-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch","Output":"=== RUN   TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944813-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch","Output":"=== PAUSE TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944814-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch"}
+{"Time":"2026-12-13T19:09:18.944816-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce","Output":"--- PASS: TestBuild_EveryManifestExactlyOnce (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944818-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_EveryManifestExactlyOnce","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944822-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline","Output":"--- PASS: TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944825-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/resolved_alias_from_dependency_pipeline","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.944826-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2","Output":"=== PAUSE TestBuild_DeclaredAPIVersionRejected/chart_v2\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.944827-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2"}
+{"Time":"2026-12-13T19:09:18.94485-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent"}
+{"Time":"2026-12-13T19:09:18.944856-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent","Output":"=== CONT  TestBuild_ParentDependsOnResolved/annotation_absent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945051-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent","Output":"--- PASS: TestBuild_ParentDependsOnResolved/annotation_absent (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945077-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved/annotation_absent","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945083-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range","Output":"=== PAUSE TestPlanRecord_RestoreIntegrity/index_out_of_range\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945086-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range"}
+{"Time":"2026-12-13T19:09:18.945088-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1"}
+{"Time":"2026-12-13T19:09:18.94509-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1","Output":"=== CONT  TestBuild_DeclaredAPIVersionRejected/chart_v1\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945098-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1","Output":"--- PASS: TestBuild_DeclaredAPIVersionRejected/chart_v1 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945102-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v1","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945102-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2"}
+{"Time":"2026-12-13T19:09:18.945104-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2","Output":"=== CONT  TestBuild_DeclaredAPIVersionRejected/chart_v2\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945121-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2","Output":"--- PASS: TestBuild_DeclaredAPIVersionRejected/chart_v2 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945145-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected/chart_v2","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945155-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent","Output":"=== PAUSE TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945158-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent"}
+{"Time":"2026-12-13T19:09:18.945164-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/recovers_source_paths_and_preserves_positional_fallbacks","Output":"--- PASS: TestParseStoredManifests/recovers_source_paths_and_preserves_positional_fallbacks (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945194-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/recovers_source_paths_and_preserves_positional_fallbacks","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945204-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record"}
+{"Time":"2026-12-13T19:09:18.945206-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record","Output":"=== CONT  TestRecoverPlan_FallsBackToBuild/nil_record\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945212-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch"}
+{"Time":"2026-12-13T19:09:18.945214-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch","Output":"=== CONT  TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945217-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid"}
+{"Time":"2026-12-13T19:09:18.94522-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid","Output":"=== RUN   TestFindSubchart/underlying_name_remains_valid\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945224-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved","Output":"--- PASS: TestBuild_ParentDependsOnResolved (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94523-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_ParentDependsOnResolved","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.94525-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected","Output":"--- PASS: TestBuild_DeclaredAPIVersionRejected (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945254-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestBuild_DeclaredAPIVersionRejected","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945256-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity","Output":"--- PASS: TestPackageImportPurity (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945262-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPackageImportPurity","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945263-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch"}
+{"Time":"2026-12-13T19:09:18.945264-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch","Output":"=== RUN   TestPlanRecord_RestoreIntegrity/path_mismatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945266-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/reports_malformed_YAML_against_its_recovered_source_path"}
+{"Time":"2026-12-13T19:09:18.945267-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/reports_malformed_YAML_against_its_recovered_source_path","Output":"=== RUN   TestParseStoredManifests/reports_malformed_YAML_against_its_recovered_source_path\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945269-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index"}
+{"Time":"2026-12-13T19:09:18.94527-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index","Output":"=== CONT  TestRecoverPlan_FallsBackToBuild/bad_manifest_index\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945302-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch","Output":"=== PAUSE TestPlanRecord_RestoreIntegrity/path_mismatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945311-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch"}
+{"Time":"2026-12-13T19:09:18.945345-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level"}
+{"Time":"2026-12-13T19:09:18.945357-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level","Output":"=== RUN   TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945359-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version"}
+{"Time":"2026-12-13T19:09:18.945361-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version","Output":"=== RUN   TestPlanRecord_RestoreIntegrity/unsupported_version\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94537-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level","Output":"=== PAUSE TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945372-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level"}
+{"Time":"2026-12-13T19:09:18.945373-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version","Output":"=== PAUSE TestPlanRecord_RestoreIntegrity/unsupported_version\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945375-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version"}
+{"Time":"2026-12-13T19:09:18.945376-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version"}
+{"Time":"2026-12-13T19:09:18.945378-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version","Output":"=== CONT  TestPlanRecord_RestoreIntegrity/unsupported_version\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945379-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range"}
+{"Time":"2026-12-13T19:09:18.94538-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range","Output":"=== CONT  TestPlanRecord_RestoreIntegrity/index_out_of_range\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945383-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version","Output":"--- PASS: TestPlanRecord_RestoreIntegrity/unsupported_version (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945388-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/unsupported_version","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945389-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range","Output":"--- PASS: TestPlanRecord_RestoreIntegrity/index_out_of_range (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945461-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/index_out_of_range","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945468-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent"}
+{"Time":"2026-12-13T19:09:18.94547-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent","Output":"=== CONT  TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945525-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/reports_malformed_YAML_against_its_recovered_source_path","Output":"--- PASS: TestParseStoredManifests/reports_malformed_YAML_against_its_recovered_source_path (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945534-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests/reports_malformed_YAML_against_its_recovered_source_path","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945535-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch"}
+{"Time":"2026-12-13T19:09:18.945537-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch","Output":"=== CONT  TestPlanRecord_RestoreIntegrity/path_mismatch\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945771-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level"}
+{"Time":"2026-12-13T19:09:18.945778-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level","Output":"=== CONT  TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945781-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid","Output":"=== PAUSE TestFindSubchart/underlying_name_remains_valid\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945783-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid"}
+{"Time":"2026-12-13T19:09:18.945833-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent","Output":"--- PASS: TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945839-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/root_chart_groups_grandchildren_with_their_direct_parent","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945842-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level","Output":"--- PASS: TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945844-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart/flat_plan_keeps_every_manifest_at_the_current_level","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.94585-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart","Output":"--- PASS: TestGroupManifestsByDirectSubchart (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945852-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestGroupManifestsByDirectSubchart","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945854-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name"}
+{"Time":"2026-12-13T19:09:18.945855-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name","Output":"=== RUN   TestFindSubchart/unknown_name\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945858-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name","Output":"=== PAUSE TestFindSubchart/unknown_name\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94586-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name"}
+{"Time":"2026-12-13T19:09:18.945865-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent"}
+{"Time":"2026-12-13T19:09:18.945878-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent","Output":"=== RUN   TestFindSubchart/nil_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94588-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent","Output":"=== PAUSE TestFindSubchart/nil_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945881-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent"}
+{"Time":"2026-12-13T19:09:18.945882-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies"}
+{"Time":"2026-12-13T19:09:18.945883-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies","Output":"=== RUN   TestFindSubchart/no_loaded_dependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945885-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index","Output":"--- PASS: TestRecoverPlan_FallsBackToBuild/bad_manifest_index (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945889-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/bad_manifest_index","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945891-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record","Output":"--- PASS: TestRecoverPlan_FallsBackToBuild/nil_record (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945893-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/nil_record","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945894-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests","Output":"--- PASS: TestParseStoredManifests (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945896-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestParseStoredManifests","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945898-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch","Output":"--- PASS: TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945902-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild/manifest_path_mismatch","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945903-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch","Output":"--- PASS: TestPlanRecord_RestoreIntegrity/path_mismatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945914-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity/path_mismatch","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945915-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild","Output":"--- PASS: TestRecoverPlan_FallsBackToBuild (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945917-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_FallsBackToBuild","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945918-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity","Output":"--- PASS: TestPlanRecord_RestoreIntegrity (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945919-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestPlanRecord_RestoreIntegrity","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.94592-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies","Output":"=== PAUSE TestFindSubchart/no_loaded_dependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945922-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies"}
+{"Time":"2026-12-13T19:09:18.945925-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias"}
+{"Time":"2026-12-13T19:09:18.945926-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias","Output":"=== CONT  TestFindSubchart/underlying_name_without_alias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945927-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias","Output":"--- PASS: TestFindSubchart/underlying_name_without_alias (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945929-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_without_alias","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.94593-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name"}
+{"Time":"2026-12-13T19:09:18.945932-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name","Output":"=== CONT  TestFindSubchart/unknown_name\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94594-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec","Output":"--- PASS: TestRecoverPlan_PersistedNestedOrderSurvivesCodec (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945945-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestRecoverPlan_PersistedNestedOrderSurvivesCodec","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945946-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name","Output":"--- PASS: TestFindSubchart/unknown_name (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945947-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/unknown_name","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945948-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies"}
+{"Time":"2026-12-13T19:09:18.945949-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies","Output":"=== CONT  TestFindSubchart/no_loaded_dependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945951-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies","Output":"--- PASS: TestFindSubchart/no_loaded_dependencies (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945953-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/no_loaded_dependencies","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945954-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias"}
+{"Time":"2026-12-13T19:09:18.945955-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias","Output":"=== CONT  TestFindSubchart/effective_alias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945958-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias","Output":"--- PASS: TestFindSubchart/effective_alias (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94596-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/effective_alias","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945961-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid"}
+{"Time":"2026-12-13T19:09:18.945964-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid","Output":"=== CONT  TestFindSubchart/underlying_name_remains_valid\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945965-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid","Output":"--- PASS: TestFindSubchart/underlying_name_remains_valid (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945967-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/underlying_name_remains_valid","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945968-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent"}
+{"Time":"2026-12-13T19:09:18.945969-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent","Output":"=== CONT  TestFindSubchart/nil_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.94597-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent","Output":"--- PASS: TestFindSubchart/nil_parent (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945973-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart/nil_parent","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945974-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart","Output":"--- PASS: TestFindSubchart (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.945975-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Test":"TestFindSubchart","Elapsed":0}
+{"Time":"2026-12-13T19:09:18.945976-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:18.947257-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Output":"ok  \thelm.sh/helm/v4/internal/release/v2/sequence\t0.165s\n"}
+{"Time":"2026-12-13T19:09:18.94727-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/release/v2/sequence","Elapsed":0.166}

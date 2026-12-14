@@ -1,0 +1,18 @@
+[
+  {
+    "label": "phase changes",
+    "value": [
+      [
+        "00:10:42.809",
+        "Ready"
+      ]
+    ]
+  },
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:10:42.809  status Probe/probe phase=Ready (test patch)",
+      "00:10:42.813  helm writes release record: deployed"
+    ]
+  }
+]

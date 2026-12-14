@@ -1,0 +1,13 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:14:42.067  apply  Deployment/db-service",
+      "00:14:42.067  apply  Deployment/queue-processor",
+      "00:14:45.292  ready  Deployment/db-service",
+      "00:14:45.296  ready  Deployment/queue-processor",
+      "00:14:45.434  apply  Deployment/my-app",
+      "00:14:48.312  ready  Deployment/my-app"
+    ]
+  }
+]

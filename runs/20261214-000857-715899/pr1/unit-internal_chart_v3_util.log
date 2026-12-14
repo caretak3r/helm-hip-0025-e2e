@@ -1,0 +1,561 @@
+$ go test -list . ./internal/chart/v3/util/
+TestLoadChartfile
+TestIsChartDir
+TestIsCompatibleRange
+TestCreate
+TestCreateFrom
+TestCreate_Overwrite
+TestValidateChartName
+TestDAG_BatchOrdering
+TestDAG_CycleDetection
+TestDAG_SelfLoop
+TestDAG_UnknownNode
+TestDAG_DisconnectedComponents
+TestDAG_LargeGraph
+TestDAG_NodeHelpers
+TestLoadDependency
+TestDependencyEnabled
+TestProcessDependencyImportValues
+TestProcessDependencyImportValuesFromSharedDependencyToAliases
+TestProcessDependencyImportValuesMultiLevelPrecedence
+TestProcessDependencyImportValuesForEnabledCharts
+TestGetAliasDependency
+TestDependentChartAliases
+TestDependentChartWithSubChartsAbsentInDependency
+TestDependentChartWithSubChartsHelmignore
+TestDependentChartsWithSubChartsSymlink
+TestDependentChartsWithSubchartsAllSpecifiedInDependency
+TestDependentChartsWithSomeSubchartsSpecifiedInDependency
+TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency
+TestExpand
+TestExpandError
+TestExpandFile
+TestSave
+TestSavePreservesTimestamps
+TestSaveDir
+TestRepeatableSave
+TestBuildSubchartDAG_Empty
+TestBuildSubchartDAG_NoDependencies
+TestBuildSubchartDAG_LinearOrder
+TestBuildSubchartDAG_AliasResolution
+TestBuildSubchartDAG_DisabledSubchart
+TestBuildSubchartDAG_DisabledSubchartNotReferenced
+TestBuildSubchartDAG_CycleDetection
+TestBuildSubchartDAG_AnnotationBasedParentDependencies
+TestBuildSubchartDAG_HIPExample
+TestBuildSubchartDAG_MixedDeclarations
+TestBuildSubchartDAG_InvalidAnnotationJSON
+TestBuildSubchartDAG_ObjectAnnotationRejected
+TestBuildSubchartDAG_NonExistentReference
+TestBuildSubchartDAG_AnnotationUnknownSubchart
+TestBuildSubchartDAG_NestedSubcharts
+TestBuildSubchartDAG_StorageDecodedMetadataTrusted
+TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored
+TestBuildSubchartDAG_AnnotationReferencesUnloadedDep
+TestProcessDependencies_ResolvesDependsOnByOriginalName
+TestProcessDependencies_ResolvesDependsOnByAlias
+TestProcessDependencies_AmbiguousDependsOnRejected
+TestProcessDependencies_RewritesSubchartAnnotation
+ok  	helm.sh/helm/v4/internal/chart/v3/util	0.184s
+
+$ go test -json -count=1 ./internal/chart/v3/util/
+{"Time":"2026-12-13T19:09:14.843156-05:00","Action":"start","Package":"helm.sh/helm/v4/internal/chart/v3/util"}
+{"Time":"2026-12-13T19:09:15.025018-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadChartfile"}
+{"Time":"2026-12-13T19:09:15.025111-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadChartfile","Output":"=== RUN   TestLoadChartfile\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.02552-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadChartfile","Output":"--- PASS: TestLoadChartfile (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.025552-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadChartfile","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.025572-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsChartDir"}
+{"Time":"2026-12-13T19:09:15.025575-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsChartDir","Output":"=== RUN   TestIsChartDir\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.025709-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsChartDir","Output":"--- PASS: TestIsChartDir (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.025731-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsChartDir","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.025736-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsCompatibleRange"}
+{"Time":"2026-12-13T19:09:15.025739-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsCompatibleRange","Output":"=== RUN   TestIsCompatibleRange\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.02587-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsCompatibleRange","Output":"--- PASS: TestIsCompatibleRange (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.025888-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestIsCompatibleRange","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.025892-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate"}
+{"Time":"2026-12-13T19:09:15.025893-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate","Output":"=== RUN   TestCreate\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.046632-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate","Output":"--- PASS: TestCreate (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.046668-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate","Elapsed":0.02}
+{"Time":"2026-12-13T19:09:15.046678-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreateFrom"}
+{"Time":"2026-12-13T19:09:15.04668-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreateFrom","Output":"=== RUN   TestCreateFrom\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.055793-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreateFrom","Output":"--- PASS: TestCreateFrom (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.055816-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreateFrom","Elapsed":0.01}
+{"Time":"2026-12-13T19:09:15.055822-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate_Overwrite"}
+{"Time":"2026-12-13T19:09:15.055824-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate_Overwrite","Output":"=== RUN   TestCreate_Overwrite\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060049-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate_Overwrite","Output":"--- PASS: TestCreate_Overwrite (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060076-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestCreate_Overwrite","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.060082-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestValidateChartName"}
+{"Time":"2026-12-13T19:09:15.060084-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestValidateChartName","Output":"=== RUN   TestValidateChartName\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060087-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestValidateChartName","Output":"--- PASS: TestValidateChartName (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.06011-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestValidateChartName","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.060112-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering"}
+{"Time":"2026-12-13T19:09:15.060113-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering","Output":"=== RUN   TestDAG_BatchOrdering\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060114-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering","Output":"=== PAUSE TestDAG_BatchOrdering\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060115-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering"}
+{"Time":"2026-12-13T19:09:15.060116-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection"}
+{"Time":"2026-12-13T19:09:15.060117-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection","Output":"=== RUN   TestDAG_CycleDetection\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060143-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection","Output":"=== PAUSE TestDAG_CycleDetection\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060152-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection"}
+{"Time":"2026-12-13T19:09:15.060154-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop"}
+{"Time":"2026-12-13T19:09:15.060155-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop","Output":"=== RUN   TestDAG_SelfLoop\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060158-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop","Output":"=== PAUSE TestDAG_SelfLoop\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.06016-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop"}
+{"Time":"2026-12-13T19:09:15.060168-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode"}
+{"Time":"2026-12-13T19:09:15.060169-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode","Output":"=== RUN   TestDAG_UnknownNode\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060171-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode","Output":"=== PAUSE TestDAG_UnknownNode\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060172-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode"}
+{"Time":"2026-12-13T19:09:15.060173-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents"}
+{"Time":"2026-12-13T19:09:15.060175-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents","Output":"=== RUN   TestDAG_DisconnectedComponents\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060183-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents","Output":"=== PAUSE TestDAG_DisconnectedComponents\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060184-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents"}
+{"Time":"2026-12-13T19:09:15.060207-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph"}
+{"Time":"2026-12-13T19:09:15.060239-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph","Output":"=== RUN   TestDAG_LargeGraph\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060251-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph","Output":"=== PAUSE TestDAG_LargeGraph\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060272-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph"}
+{"Time":"2026-12-13T19:09:15.060277-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers"}
+{"Time":"2026-12-13T19:09:15.060278-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers","Output":"=== RUN   TestDAG_NodeHelpers\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.06028-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers","Output":"=== PAUSE TestDAG_NodeHelpers\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.060282-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers"}
+{"Time":"2026-12-13T19:09:15.060283-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadDependency"}
+{"Time":"2026-12-13T19:09:15.060284-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadDependency","Output":"=== RUN   TestLoadDependency\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.061758-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadDependency","Output":"--- PASS: TestLoadDependency (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.061775-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestLoadDependency","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.061779-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled"}
+{"Time":"2026-12-13T19:09:15.061781-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled","Output":"=== RUN   TestDependencyEnabled\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.063836-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_with_no_effect"}
+{"Time":"2026-12-13T19:09:15.063859-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_with_no_effect","Output":"=== RUN   TestDependencyEnabled/tags_with_no_effect\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.064038-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_with_no_effect","Output":"--- PASS: TestDependencyEnabled/tags_with_no_effect (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.064071-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_with_no_effect","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.065463-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group"}
+{"Time":"2026-12-13T19:09:15.065477-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group","Output":"=== RUN   TestDependencyEnabled/tags_disabling_a_group\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.06555-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group","Output":"--- PASS: TestDependencyEnabled/tags_disabling_a_group (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.065567-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.068424-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group_and_enabling_a_different_group"}
+{"Time":"2026-12-13T19:09:15.068446-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group_and_enabling_a_different_group","Output":"=== RUN   TestDependencyEnabled/tags_disabling_a_group_and_enabling_a_different_group\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.068637-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group_and_enabling_a_different_group","Output":"--- PASS: TestDependencyEnabled/tags_disabling_a_group_and_enabling_a_different_group (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.068653-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_a_group_and_enabling_a_different_group","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.070268-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_only_children,_children_still_enabled_since_tag_front-end=true_in_values.yaml"}
+{"Time":"2026-12-13T19:09:15.070279-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_only_children,_children_still_enabled_since_tag_front-end=true_in_values.yaml","Output":"=== RUN   TestDependencyEnabled/tags_disabling_only_children,_children_still_enabled_since_tag_front-end=true_in_values.yaml\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.070418-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_only_children,_children_still_enabled_since_tag_front-end=true_in_values.yaml","Output":"--- PASS: TestDependencyEnabled/tags_disabling_only_children,_children_still_enabled_since_tag_front-end=true_in_values.yaml (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.070425-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_only_children,_children_still_enabled_since_tag_front-end=true_in_values.yaml","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.071784-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_all_parents/children_with_additional_tag_re-enabling_a_parent"}
+{"Time":"2026-12-13T19:09:15.071796-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_all_parents/children_with_additional_tag_re-enabling_a_parent","Output":"=== RUN   TestDependencyEnabled/tags_disabling_all_parents/children_with_additional_tag_re-enabling_a_parent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.071909-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_all_parents/children_with_additional_tag_re-enabling_a_parent","Output":"--- PASS: TestDependencyEnabled/tags_disabling_all_parents/children_with_additional_tag_re-enabling_a_parent (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.071954-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_disabling_all_parents/children_with_additional_tag_re-enabling_a_parent","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.073879-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_enabling_the_parent_charts,_but_back-end_(b,_c)_is_still_disabled_via_values.yaml"}
+{"Time":"2026-12-13T19:09:15.073889-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_enabling_the_parent_charts,_but_back-end_(b,_c)_is_still_disabled_via_values.yaml","Output":"=== RUN   TestDependencyEnabled/conditions_enabling_the_parent_charts,_but_back-end_(b,_c)_is_still_disabled_via_values.yaml\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.074079-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_enabling_the_parent_charts,_but_back-end_(b,_c)_is_still_disabled_via_values.yaml","Output":"--- PASS: TestDependencyEnabled/conditions_enabling_the_parent_charts,_but_back-end_(b,_c)_is_still_disabled_via_values.yaml (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.074084-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_enabling_the_parent_charts,_but_back-end_(b,_c)_is_still_disabled_via_values.yaml","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.075491-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_disabling_the_parent_charts,_effectively_disabling_children"}
+{"Time":"2026-12-13T19:09:15.075503-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_disabling_the_parent_charts,_effectively_disabling_children","Output":"=== RUN   TestDependencyEnabled/conditions_disabling_the_parent_charts,_effectively_disabling_children\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.075578-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_disabling_the_parent_charts,_effectively_disabling_children","Output":"--- PASS: TestDependencyEnabled/conditions_disabling_the_parent_charts,_effectively_disabling_children (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.075589-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_disabling_the_parent_charts,_effectively_disabling_children","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.076957-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_a_child_using_the_second_condition_path_of_child's_condition"}
+{"Time":"2026-12-13T19:09:15.076967-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_a_child_using_the_second_condition_path_of_child's_condition","Output":"=== RUN   TestDependencyEnabled/conditions_a_child_using_the_second_condition_path_of_child's_condition\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.07711-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_a_child_using_the_second_condition_path_of_child's_condition","Output":"--- PASS: TestDependencyEnabled/conditions_a_child_using_the_second_condition_path_of_child's_condition (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.077115-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/conditions_a_child_using_the_second_condition_path_of_child's_condition","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.079414-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_enabling_a_parent/child_group_with_condition_disabling_one_child"}
+{"Time":"2026-12-13T19:09:15.079428-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_enabling_a_parent/child_group_with_condition_disabling_one_child","Output":"=== RUN   TestDependencyEnabled/tags_enabling_a_parent/child_group_with_condition_disabling_one_child\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.079636-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_enabling_a_parent/child_group_with_condition_disabling_one_child","Output":"--- PASS: TestDependencyEnabled/tags_enabling_a_parent/child_group_with_condition_disabling_one_child (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.079643-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_enabling_a_parent/child_group_with_condition_disabling_one_child","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.081168-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_will_not_enable_a_child_if_parent_is_explicitly_disabled_with_condition"}
+{"Time":"2026-12-13T19:09:15.081181-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_will_not_enable_a_child_if_parent_is_explicitly_disabled_with_condition","Output":"=== RUN   TestDependencyEnabled/tags_will_not_enable_a_child_if_parent_is_explicitly_disabled_with_condition\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.081257-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_will_not_enable_a_child_if_parent_is_explicitly_disabled_with_condition","Output":"--- PASS: TestDependencyEnabled/tags_will_not_enable_a_child_if_parent_is_explicitly_disabled_with_condition (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.081273-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/tags_will_not_enable_a_child_if_parent_is_explicitly_disabled_with_condition","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.082628-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/subcharts_with_alias_also_respect_conditions"}
+{"Time":"2026-12-13T19:09:15.082641-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/subcharts_with_alias_also_respect_conditions","Output":"=== RUN   TestDependencyEnabled/subcharts_with_alias_also_respect_conditions\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.083432-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/subcharts_with_alias_also_respect_conditions","Output":"--- PASS: TestDependencyEnabled/subcharts_with_alias_also_respect_conditions (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.083447-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled/subcharts_with_alias_also_respect_conditions","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.083453-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled","Output":"--- PASS: TestDependencyEnabled (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.083454-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependencyEnabled","Elapsed":0.02}
+{"Time":"2026-12-13T19:09:15.083457-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValues"}
+{"Time":"2026-12-13T19:09:15.083458-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValues","Output":"=== RUN   TestProcessDependencyImportValues\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.087581-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValues","Output":"--- PASS: TestProcessDependencyImportValues (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.087601-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValues","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.087607-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesFromSharedDependencyToAliases"}
+{"Time":"2026-12-13T19:09:15.087608-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesFromSharedDependencyToAliases","Output":"=== RUN   TestProcessDependencyImportValuesFromSharedDependencyToAliases\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.088203-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesFromSharedDependencyToAliases","Output":"--- PASS: TestProcessDependencyImportValuesFromSharedDependencyToAliases (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.08821-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesFromSharedDependencyToAliases","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.088212-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesMultiLevelPrecedence"}
+{"Time":"2026-12-13T19:09:15.088213-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesMultiLevelPrecedence","Output":"=== RUN   TestProcessDependencyImportValuesMultiLevelPrecedence\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.090805-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesMultiLevelPrecedence","Output":"--- PASS: TestProcessDependencyImportValuesMultiLevelPrecedence (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.090819-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesMultiLevelPrecedence","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.090821-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesForEnabledCharts"}
+{"Time":"2026-12-13T19:09:15.090832-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesForEnabledCharts","Output":"=== RUN   TestProcessDependencyImportValuesForEnabledCharts\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.091742-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesForEnabledCharts","Output":"--- PASS: TestProcessDependencyImportValuesForEnabledCharts (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.091749-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencyImportValuesForEnabledCharts","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.091751-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestGetAliasDependency"}
+{"Time":"2026-12-13T19:09:15.091753-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestGetAliasDependency","Output":"=== RUN   TestGetAliasDependency\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.092836-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestGetAliasDependency","Output":"--- PASS: TestGetAliasDependency (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.09285-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestGetAliasDependency","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.092861-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartAliases"}
+{"Time":"2026-12-13T19:09:15.092864-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartAliases","Output":"=== RUN   TestDependentChartAliases\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.093991-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartAliases","Output":"--- PASS: TestDependentChartAliases (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.094011-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartAliases","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.094014-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsAbsentInDependency"}
+{"Time":"2026-12-13T19:09:15.094016-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsAbsentInDependency","Output":"=== RUN   TestDependentChartWithSubChartsAbsentInDependency\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.09511-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsAbsentInDependency","Output":"--- PASS: TestDependentChartWithSubChartsAbsentInDependency (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.095119-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsAbsentInDependency","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.095121-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsHelmignore"}
+{"Time":"2026-12-13T19:09:15.095123-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsHelmignore","Output":"=== RUN   TestDependentChartWithSubChartsHelmignore\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.096114-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsHelmignore","Output":"--- PASS: TestDependentChartWithSubChartsHelmignore (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.096122-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartWithSubChartsHelmignore","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.096126-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubChartsSymlink"}
+{"Time":"2026-12-13T19:09:15.096127-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubChartsSymlink","Output":"=== RUN   TestDependentChartsWithSubChartsSymlink\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.098239-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubChartsSymlink","Output":"--- PASS: TestDependentChartsWithSubChartsSymlink (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.09825-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubChartsSymlink","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.098254-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubchartsAllSpecifiedInDependency"}
+{"Time":"2026-12-13T19:09:15.098256-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubchartsAllSpecifiedInDependency","Output":"=== RUN   TestDependentChartsWithSubchartsAllSpecifiedInDependency\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.099599-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubchartsAllSpecifiedInDependency","Output":"--- PASS: TestDependentChartsWithSubchartsAllSpecifiedInDependency (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.099612-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSubchartsAllSpecifiedInDependency","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.099615-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSomeSubchartsSpecifiedInDependency"}
+{"Time":"2026-12-13T19:09:15.099616-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSomeSubchartsSpecifiedInDependency","Output":"=== RUN   TestDependentChartsWithSomeSubchartsSpecifiedInDependency\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.100967-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSomeSubchartsSpecifiedInDependency","Output":"--- PASS: TestDependentChartsWithSomeSubchartsSpecifiedInDependency (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.100983-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDependentChartsWithSomeSubchartsSpecifiedInDependency","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.100986-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency"}
+{"Time":"2026-12-13T19:09:15.100987-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency","Output":"=== RUN   TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101502-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo"}
+{"Time":"2026-12-13T19:09:15.101516-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo","Output":"=== RUN   TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101521-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo/grandchild"}
+{"Time":"2026-12-13T19:09:15.101523-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo/grandchild","Output":"=== RUN   TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo/grandchild\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101539-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo/grandchild","Output":"--- PASS: TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo/grandchild (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101542-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo/grandchild","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.101545-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo","Output":"--- PASS: TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101546-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/foo","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.101549-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar"}
+{"Time":"2026-12-13T19:09:15.101588-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar","Output":"=== RUN   TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101598-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar/grandchild"}
+{"Time":"2026-12-13T19:09:15.101601-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar/grandchild","Output":"=== RUN   TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar/grandchild\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101605-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar/grandchild","Output":"--- PASS: TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar/grandchild (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101607-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar/grandchild","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.101611-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar","Output":"--- PASS: TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101613-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency/bar","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.101615-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency","Output":"--- PASS: TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.101618-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestChartWithDependencyAliasedTwiceAndDoublyReferencedSubDependency","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.101622-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpand"}
+{"Time":"2026-12-13T19:09:15.101624-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpand","Output":"=== RUN   TestExpand\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.106045-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpand","Output":"--- PASS: TestExpand (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.106063-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpand","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.106067-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError"}
+{"Time":"2026-12-13T19:09:15.106068-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError","Output":"=== RUN   TestExpandError\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.106071-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dot_name"}
+{"Time":"2026-12-13T19:09:15.106073-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dot_name","Output":"=== RUN   TestExpandError/dot_name\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.107421-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dot_name","Output":"--- PASS: TestExpandError/dot_name (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.107441-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dot_name","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.107444-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dotdot_name"}
+{"Time":"2026-12-13T19:09:15.107446-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dotdot_name","Output":"=== RUN   TestExpandError/dotdot_name\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.107985-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dotdot_name","Output":"--- PASS: TestExpandError/dotdot_name (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.107994-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/dotdot_name","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.107996-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/slash_in_name"}
+{"Time":"2026-12-13T19:09:15.107997-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/slash_in_name","Output":"=== RUN   TestExpandError/slash_in_name\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.108553-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/slash_in_name","Output":"--- PASS: TestExpandError/slash_in_name (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.108569-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError/slash_in_name","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.108572-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError","Output":"--- PASS: TestExpandError (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.108575-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandError","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.108576-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandFile"}
+{"Time":"2026-12-13T19:09:15.108578-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandFile","Output":"=== RUN   TestExpandFile\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.112994-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandFile","Output":"--- PASS: TestExpandFile (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.113014-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestExpandFile","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.113018-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave"}
+{"Time":"2026-12-13T19:09:15.11302-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave","Output":"=== RUN   TestSave\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.113312-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001"}
+{"Time":"2026-12-13T19:09:15.11332-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001","Output":"=== RUN   TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.115682-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001","Output":"--- PASS: TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.115706-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.115709-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001/newdir"}
+{"Time":"2026-12-13T19:09:15.115711-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001/newdir","Output":"=== RUN   TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001/newdir\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.117418-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001/newdir","Output":"--- PASS: TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001/newdir (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.117437-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave/outDir=/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/TestSave521867272/001/newdir","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.117848-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave","Output":"--- PASS: TestSave (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.117853-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSave","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.117857-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSavePreservesTimestamps"}
+{"Time":"2026-12-13T19:09:15.117866-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSavePreservesTimestamps","Output":"=== RUN   TestSavePreservesTimestamps\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.11848-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSavePreservesTimestamps","Output":"--- PASS: TestSavePreservesTimestamps (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.118488-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSavePreservesTimestamps","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.118491-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSaveDir"}
+{"Time":"2026-12-13T19:09:15.118492-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSaveDir","Output":"=== RUN   TestSaveDir\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.120377-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSaveDir","Output":"--- PASS: TestSaveDir (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.120392-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestSaveDir","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.120395-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave"}
+{"Time":"2026-12-13T19:09:15.120397-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave","Output":"=== RUN   TestRepeatableSave\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.1204-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_1_file"}
+{"Time":"2026-12-13T19:09:15.120402-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_1_file","Output":"=== RUN   TestRepeatableSave/Package_1_file\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.122472-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_1_file","Output":"--- PASS: TestRepeatableSave/Package_1_file (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.122491-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_1_file","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.122498-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_2_files"}
+{"Time":"2026-12-13T19:09:15.1225-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_2_files","Output":"=== RUN   TestRepeatableSave/Package_2_files\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124162-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_2_files","Output":"--- PASS: TestRepeatableSave/Package_2_files (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124177-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave/Package_2_files","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.12418-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave","Output":"--- PASS: TestRepeatableSave (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124182-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestRepeatableSave","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124184-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty"}
+{"Time":"2026-12-13T19:09:15.124185-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty","Output":"=== RUN   TestBuildSubchartDAG_Empty\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124187-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty","Output":"=== PAUSE TestBuildSubchartDAG_Empty\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124188-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty"}
+{"Time":"2026-12-13T19:09:15.124189-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies"}
+{"Time":"2026-12-13T19:09:15.1242-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies","Output":"=== RUN   TestBuildSubchartDAG_NoDependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124206-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies","Output":"=== PAUSE TestBuildSubchartDAG_NoDependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124208-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies"}
+{"Time":"2026-12-13T19:09:15.124209-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder"}
+{"Time":"2026-12-13T19:09:15.12421-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder","Output":"=== RUN   TestBuildSubchartDAG_LinearOrder\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12422-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder","Output":"=== PAUSE TestBuildSubchartDAG_LinearOrder\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124222-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder"}
+{"Time":"2026-12-13T19:09:15.124223-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution"}
+{"Time":"2026-12-13T19:09:15.124224-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution","Output":"=== RUN   TestBuildSubchartDAG_AliasResolution\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124226-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution","Output":"=== PAUSE TestBuildSubchartDAG_AliasResolution\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124227-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution"}
+{"Time":"2026-12-13T19:09:15.124235-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart"}
+{"Time":"2026-12-13T19:09:15.124238-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart","Output":"=== RUN   TestBuildSubchartDAG_DisabledSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12424-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart","Output":"=== PAUSE TestBuildSubchartDAG_DisabledSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124243-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart"}
+{"Time":"2026-12-13T19:09:15.124244-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced"}
+{"Time":"2026-12-13T19:09:15.12425-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced","Output":"=== RUN   TestBuildSubchartDAG_DisabledSubchartNotReferenced\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124254-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced","Output":"=== PAUSE TestBuildSubchartDAG_DisabledSubchartNotReferenced\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124255-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced"}
+{"Time":"2026-12-13T19:09:15.124257-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection"}
+{"Time":"2026-12-13T19:09:15.124258-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection","Output":"=== RUN   TestBuildSubchartDAG_CycleDetection\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124259-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection","Output":"=== PAUSE TestBuildSubchartDAG_CycleDetection\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12426-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection"}
+{"Time":"2026-12-13T19:09:15.124263-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies"}
+{"Time":"2026-12-13T19:09:15.124275-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies","Output":"=== RUN   TestBuildSubchartDAG_AnnotationBasedParentDependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124277-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies","Output":"=== PAUSE TestBuildSubchartDAG_AnnotationBasedParentDependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124279-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies"}
+{"Time":"2026-12-13T19:09:15.124283-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample"}
+{"Time":"2026-12-13T19:09:15.124284-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample","Output":"=== RUN   TestBuildSubchartDAG_HIPExample\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124286-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample","Output":"=== PAUSE TestBuildSubchartDAG_HIPExample\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124287-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample"}
+{"Time":"2026-12-13T19:09:15.124288-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations"}
+{"Time":"2026-12-13T19:09:15.124289-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations","Output":"=== RUN   TestBuildSubchartDAG_MixedDeclarations\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124292-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations","Output":"=== PAUSE TestBuildSubchartDAG_MixedDeclarations\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124293-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations"}
+{"Time":"2026-12-13T19:09:15.124295-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON"}
+{"Time":"2026-12-13T19:09:15.124295-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON","Output":"=== RUN   TestBuildSubchartDAG_InvalidAnnotationJSON\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124297-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON","Output":"=== PAUSE TestBuildSubchartDAG_InvalidAnnotationJSON\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124298-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON"}
+{"Time":"2026-12-13T19:09:15.124306-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected"}
+{"Time":"2026-12-13T19:09:15.12431-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected","Output":"=== RUN   TestBuildSubchartDAG_ObjectAnnotationRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12432-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected","Output":"=== PAUSE TestBuildSubchartDAG_ObjectAnnotationRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124323-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected"}
+{"Time":"2026-12-13T19:09:15.124325-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference"}
+{"Time":"2026-12-13T19:09:15.124331-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference","Output":"=== RUN   TestBuildSubchartDAG_NonExistentReference\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124335-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference","Output":"=== PAUSE TestBuildSubchartDAG_NonExistentReference\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124337-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference"}
+{"Time":"2026-12-13T19:09:15.124338-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart"}
+{"Time":"2026-12-13T19:09:15.12434-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart","Output":"=== RUN   TestBuildSubchartDAG_AnnotationUnknownSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124341-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart","Output":"=== PAUSE TestBuildSubchartDAG_AnnotationUnknownSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124342-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart"}
+{"Time":"2026-12-13T19:09:15.124343-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts"}
+{"Time":"2026-12-13T19:09:15.124344-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts","Output":"=== RUN   TestBuildSubchartDAG_NestedSubcharts\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124346-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts","Output":"=== PAUSE TestBuildSubchartDAG_NestedSubcharts\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124347-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts"}
+{"Time":"2026-12-13T19:09:15.124357-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted"}
+{"Time":"2026-12-13T19:09:15.124359-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted","Output":"=== RUN   TestBuildSubchartDAG_StorageDecodedMetadataTrusted\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12436-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted","Output":"=== PAUSE TestBuildSubchartDAG_StorageDecodedMetadataTrusted\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124361-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted"}
+{"Time":"2026-12-13T19:09:15.124363-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored"}
+{"Time":"2026-12-13T19:09:15.124365-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored","Output":"=== RUN   TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124366-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored","Output":"=== PAUSE TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124367-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored"}
+{"Time":"2026-12-13T19:09:15.124369-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep"}
+{"Time":"2026-12-13T19:09:15.124375-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep","Output":"=== RUN   TestBuildSubchartDAG_AnnotationReferencesUnloadedDep\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124378-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep","Output":"=== PAUSE TestBuildSubchartDAG_AnnotationReferencesUnloadedDep\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124387-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep"}
+{"Time":"2026-12-13T19:09:15.124401-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName"}
+{"Time":"2026-12-13T19:09:15.124407-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName","Output":"=== RUN   TestProcessDependencies_ResolvesDependsOnByOriginalName\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124409-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName","Output":"=== PAUSE TestProcessDependencies_ResolvesDependsOnByOriginalName\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12441-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName"}
+{"Time":"2026-12-13T19:09:15.124412-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias"}
+{"Time":"2026-12-13T19:09:15.124413-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias","Output":"=== RUN   TestProcessDependencies_ResolvesDependsOnByAlias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124414-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias","Output":"=== PAUSE TestProcessDependencies_ResolvesDependsOnByAlias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124415-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias"}
+{"Time":"2026-12-13T19:09:15.124416-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected"}
+{"Time":"2026-12-13T19:09:15.124432-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected","Output":"=== RUN   TestProcessDependencies_AmbiguousDependsOnRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124439-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected","Output":"=== PAUSE TestProcessDependencies_AmbiguousDependsOnRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124441-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected"}
+{"Time":"2026-12-13T19:09:15.124453-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation"}
+{"Time":"2026-12-13T19:09:15.124469-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation","Output":"=== RUN   TestProcessDependencies_RewritesSubchartAnnotation\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124471-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation","Output":"=== PAUSE TestProcessDependencies_RewritesSubchartAnnotation\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124473-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation"}
+{"Time":"2026-12-13T19:09:15.124474-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering"}
+{"Time":"2026-12-13T19:09:15.124476-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering","Output":"=== CONT  TestDAG_BatchOrdering\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124482-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep"}
+{"Time":"2026-12-13T19:09:15.124483-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep","Output":"=== CONT  TestBuildSubchartDAG_AnnotationReferencesUnloadedDep\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124485-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG"}
+{"Time":"2026-12-13T19:09:15.124486-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG","Output":"=== RUN   TestDAG_BatchOrdering/empty_DAG\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124487-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected"}
+{"Time":"2026-12-13T19:09:15.124488-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected","Output":"=== CONT  TestProcessDependencies_AmbiguousDependsOnRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12449-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart"}
+{"Time":"2026-12-13T19:09:15.124502-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart","Output":"=== CONT  TestBuildSubchartDAG_DisabledSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124504-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution"}
+{"Time":"2026-12-13T19:09:15.124506-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution","Output":"=== CONT  TestBuildSubchartDAG_AliasResolution\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124508-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias"}
+{"Time":"2026-12-13T19:09:15.12451-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias","Output":"=== CONT  TestProcessDependencies_ResolvesDependsOnByAlias\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124517-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep","Output":"--- PASS: TestBuildSubchartDAG_AnnotationReferencesUnloadedDep (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124522-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationReferencesUnloadedDep","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124524-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution","Output":"--- PASS: TestBuildSubchartDAG_AliasResolution (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124525-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AliasResolution","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124527-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored"}
+{"Time":"2026-12-13T19:09:15.124528-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored","Output":"=== CONT  TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124531-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted"}
+{"Time":"2026-12-13T19:09:15.124532-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted","Output":"=== CONT  TestBuildSubchartDAG_StorageDecodedMetadataTrusted\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124536-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts"}
+{"Time":"2026-12-13T19:09:15.124538-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts","Output":"=== CONT  TestBuildSubchartDAG_NestedSubcharts\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124539-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart"}
+{"Time":"2026-12-13T19:09:15.124541-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart","Output":"=== CONT  TestBuildSubchartDAG_AnnotationUnknownSubchart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124542-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference"}
+{"Time":"2026-12-13T19:09:15.124543-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference","Output":"=== CONT  TestBuildSubchartDAG_NonExistentReference\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124545-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected"}
+{"Time":"2026-12-13T19:09:15.124545-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected","Output":"=== CONT  TestBuildSubchartDAG_ObjectAnnotationRejected\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124547-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON"}
+{"Time":"2026-12-13T19:09:15.124548-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON","Output":"=== CONT  TestBuildSubchartDAG_InvalidAnnotationJSON\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124549-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations"}
+{"Time":"2026-12-13T19:09:15.12455-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations","Output":"=== CONT  TestBuildSubchartDAG_MixedDeclarations\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124551-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample"}
+{"Time":"2026-12-13T19:09:15.124552-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample","Output":"=== CONT  TestBuildSubchartDAG_HIPExample\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124561-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies"}
+{"Time":"2026-12-13T19:09:15.124562-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies","Output":"=== CONT  TestBuildSubchartDAG_AnnotationBasedParentDependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124563-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection"}
+{"Time":"2026-12-13T19:09:15.124564-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection","Output":"=== CONT  TestBuildSubchartDAG_CycleDetection\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124565-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced"}
+{"Time":"2026-12-13T19:09:15.124567-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced","Output":"=== CONT  TestBuildSubchartDAG_DisabledSubchartNotReferenced\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124569-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation"}
+{"Time":"2026-12-13T19:09:15.124571-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation","Output":"=== CONT  TestProcessDependencies_RewritesSubchartAnnotation\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124573-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder"}
+{"Time":"2026-12-13T19:09:15.124574-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder","Output":"=== CONT  TestBuildSubchartDAG_LinearOrder\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124576-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents"}
+{"Time":"2026-12-13T19:09:15.124579-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents","Output":"=== CONT  TestDAG_DisconnectedComponents\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12458-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph"}
+{"Time":"2026-12-13T19:09:15.124585-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph","Output":"=== CONT  TestDAG_LargeGraph\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124587-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode"}
+{"Time":"2026-12-13T19:09:15.124588-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode","Output":"=== CONT  TestDAG_UnknownNode\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12459-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node"}
+{"Time":"2026-12-13T19:09:15.124591-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node","Output":"=== RUN   TestDAG_UnknownNode/missing_source_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124598-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node","Output":"=== PAUSE TestDAG_UnknownNode/missing_source_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124599-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node"}
+{"Time":"2026-12-13T19:09:15.124601-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node"}
+{"Time":"2026-12-13T19:09:15.124602-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node","Output":"=== RUN   TestDAG_UnknownNode/missing_destination_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124604-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node","Output":"=== PAUSE TestDAG_UnknownNode/missing_destination_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124605-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node"}
+{"Time":"2026-12-13T19:09:15.124606-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node"}
+{"Time":"2026-12-13T19:09:15.124611-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node","Output":"=== CONT  TestDAG_UnknownNode/missing_source_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124613-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node","Output":"--- PASS: TestDAG_UnknownNode/missing_source_node (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124615-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_source_node","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124617-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies"}
+{"Time":"2026-12-13T19:09:15.124618-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies","Output":"=== CONT  TestBuildSubchartDAG_NoDependencies\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124642-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop"}
+{"Time":"2026-12-13T19:09:15.124646-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop","Output":"=== CONT  TestDAG_SelfLoop\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124649-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty"}
+{"Time":"2026-12-13T19:09:15.12465-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty","Output":"=== CONT  TestBuildSubchartDAG_Empty\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124652-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers"}
+{"Time":"2026-12-13T19:09:15.124657-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers","Output":"=== CONT  TestDAG_NodeHelpers\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124664-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection"}
+{"Time":"2026-12-13T19:09:15.124665-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection","Output":"=== CONT  TestDAG_CycleDetection\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124667-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG","Output":"=== PAUSE TestDAG_BatchOrdering/empty_DAG\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124668-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG"}
+{"Time":"2026-12-13T19:09:15.12467-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node"}
+{"Time":"2026-12-13T19:09:15.124671-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node","Output":"=== RUN   TestDAG_BatchOrdering/single_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124673-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node","Output":"=== PAUSE TestDAG_BatchOrdering/single_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124675-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node"}
+{"Time":"2026-12-13T19:09:15.124687-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName"}
+{"Time":"2026-12-13T19:09:15.124694-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName","Output":"=== CONT  TestProcessDependencies_ResolvesDependsOnByOriginalName\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124719-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected","Output":"--- PASS: TestProcessDependencies_AmbiguousDependsOnRejected (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124724-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_AmbiguousDependsOnRejected","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124726-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart","Output":"--- PASS: TestBuildSubchartDAG_DisabledSubchart (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124728-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchart","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.12473-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored","Output":"--- PASS: TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124733-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MetadataOnlyNotEnabled_Ignored","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124735-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted","Output":"--- PASS: TestBuildSubchartDAG_StorageDecodedMetadataTrusted (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124741-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_StorageDecodedMetadataTrusted","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124744-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias","Output":"--- PASS: TestProcessDependencies_ResolvesDependsOnByAlias (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124745-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByAlias","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124747-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts","Output":"--- PASS: TestBuildSubchartDAG_NestedSubcharts (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124748-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NestedSubcharts","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.12475-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart","Output":"--- PASS: TestBuildSubchartDAG_AnnotationUnknownSubchart (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124752-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationUnknownSubchart","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124754-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node"}
+{"Time":"2026-12-13T19:09:15.124755-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node","Output":"=== CONT  TestDAG_UnknownNode/missing_destination_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124759-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node","Output":"--- PASS: TestDAG_UnknownNode/missing_destination_node (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124761-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode/missing_destination_node","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124763-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain"}
+{"Time":"2026-12-13T19:09:15.124765-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain","Output":"=== RUN   TestDAG_BatchOrdering/linear_chain\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124768-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference","Output":"--- PASS: TestBuildSubchartDAG_NonExistentReference (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124769-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NonExistentReference","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124771-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain","Output":"=== PAUSE TestDAG_BatchOrdering/linear_chain\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124772-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain"}
+{"Time":"2026-12-13T19:09:15.124775-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond"}
+{"Time":"2026-12-13T19:09:15.124776-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond","Output":"=== RUN   TestDAG_BatchOrdering/diamond\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124778-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond","Output":"=== PAUSE TestDAG_BatchOrdering/diamond\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124779-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond"}
+{"Time":"2026-12-13T19:09:15.124782-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected","Output":"--- PASS: TestBuildSubchartDAG_ObjectAnnotationRejected (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.12479-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_ObjectAnnotationRejected","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124791-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots"}
+{"Time":"2026-12-13T19:09:15.124792-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots","Output":"=== RUN   TestDAG_BatchOrdering/multiple_roots\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124795-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots","Output":"=== PAUSE TestDAG_BatchOrdering/multiple_roots\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124796-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots"}
+{"Time":"2026-12-13T19:09:15.124798-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON","Output":"--- PASS: TestBuildSubchartDAG_InvalidAnnotationJSON (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124801-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_InvalidAnnotationJSON","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124803-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations","Output":"--- PASS: TestBuildSubchartDAG_MixedDeclarations (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124804-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_MixedDeclarations","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124805-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample","Output":"--- PASS: TestBuildSubchartDAG_HIPExample (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124811-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_HIPExample","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124813-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies","Output":"--- PASS: TestBuildSubchartDAG_AnnotationBasedParentDependencies (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124815-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_AnnotationBasedParentDependencies","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124817-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection","Output":"--- PASS: TestBuildSubchartDAG_CycleDetection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124818-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_CycleDetection","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124819-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced","Output":"--- PASS: TestBuildSubchartDAG_DisabledSubchartNotReferenced (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124831-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_DisabledSubchartNotReferenced","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124833-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation","Output":"--- PASS: TestProcessDependencies_RewritesSubchartAnnotation (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124835-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_RewritesSubchartAnnotation","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124838-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder","Output":"--- PASS: TestBuildSubchartDAG_LinearOrder (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124841-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_LinearOrder","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124846-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent"}
+{"Time":"2026-12-13T19:09:15.124847-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent","Output":"=== RUN   TestDAG_BatchOrdering/duplicate_edge_is_idempotent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124867-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent","Output":"=== PAUSE TestDAG_BatchOrdering/duplicate_edge_is_idempotent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124875-05:00","Action":"pause","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent"}
+{"Time":"2026-12-13T19:09:15.124878-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG"}
+{"Time":"2026-12-13T19:09:15.12488-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG","Output":"=== CONT  TestDAG_BatchOrdering/empty_DAG\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124883-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents","Output":"--- PASS: TestDAG_DisconnectedComponents (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124891-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_DisconnectedComponents","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124895-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain"}
+{"Time":"2026-12-13T19:09:15.124896-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain","Output":"=== CONT  TestDAG_BatchOrdering/linear_chain\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124897-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG","Output":"--- PASS: TestDAG_BatchOrdering/empty_DAG (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124898-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/empty_DAG","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124899-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies","Output":"--- PASS: TestBuildSubchartDAG_NoDependencies (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124901-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_NoDependencies","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124902-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop","Output":"--- PASS: TestDAG_SelfLoop (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124903-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_SelfLoop","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124904-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty","Output":"--- PASS: TestBuildSubchartDAG_Empty (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124907-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestBuildSubchartDAG_Empty","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124909-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers","Output":"--- PASS: TestDAG_NodeHelpers (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124924-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_NodeHelpers","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124925-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent"}
+{"Time":"2026-12-13T19:09:15.124926-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent","Output":"=== CONT  TestDAG_BatchOrdering/duplicate_edge_is_idempotent\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124929-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots"}
+{"Time":"2026-12-13T19:09:15.12493-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots","Output":"=== CONT  TestDAG_BatchOrdering/multiple_roots\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124931-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond"}
+{"Time":"2026-12-13T19:09:15.124932-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond","Output":"=== CONT  TestDAG_BatchOrdering/diamond\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124933-05:00","Action":"cont","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node"}
+{"Time":"2026-12-13T19:09:15.124934-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node","Output":"=== CONT  TestDAG_BatchOrdering/single_node\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124936-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain","Output":"--- PASS: TestDAG_BatchOrdering/linear_chain (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124937-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/linear_chain","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124938-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent","Output":"--- PASS: TestDAG_BatchOrdering/duplicate_edge_is_idempotent (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124939-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/duplicate_edge_is_idempotent","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124941-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots","Output":"--- PASS: TestDAG_BatchOrdering/multiple_roots (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124942-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/multiple_roots","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124943-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond","Output":"--- PASS: TestDAG_BatchOrdering/diamond (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124945-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/diamond","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124949-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node","Output":"--- PASS: TestDAG_BatchOrdering/single_node (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124951-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering/single_node","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124952-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection","Output":"--- PASS: TestDAG_CycleDetection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124954-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_CycleDetection","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124957-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode","Output":"--- PASS: TestDAG_UnknownNode (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124958-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_UnknownNode","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124962-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName","Output":"--- PASS: TestProcessDependencies_ResolvesDependsOnByOriginalName (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.124965-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestProcessDependencies_ResolvesDependsOnByOriginalName","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.124966-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering","Output":"--- PASS: TestDAG_BatchOrdering (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.125297-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_BatchOrdering","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.125302-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph","Output":"--- PASS: TestDAG_LargeGraph (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.125303-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Test":"TestDAG_LargeGraph","Elapsed":0}
+{"Time":"2026-12-13T19:09:15.125304-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:15.126641-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/util","Output":"ok  \thelm.sh/helm/v4/internal/chart/v3/util\t0.283s\n"}
+{"Time":"2026-12-13T19:09:15.126654-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/util","Elapsed":0.284}

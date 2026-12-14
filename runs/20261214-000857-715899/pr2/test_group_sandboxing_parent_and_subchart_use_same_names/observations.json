@@ -1,0 +1,15 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:14:57.762  apply  Deployment/sub-second",
+      "00:15:01.345  ready  Deployment/sub-second",
+      "00:15:01.388  apply  Deployment/sub-first",
+      "00:15:04.359  ready  Deployment/sub-first",
+      "00:15:04.396  apply  Deployment/parent-first",
+      "00:15:07.373  ready  Deployment/parent-first",
+      "00:15:07.405  apply  Deployment/parent-second",
+      "00:15:10.386  ready  Deployment/parent-second"
+    ]
+  }
+]

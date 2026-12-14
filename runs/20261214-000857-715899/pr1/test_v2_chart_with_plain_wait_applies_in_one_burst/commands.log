@@ -1,0 +1,60 @@
+00:14:38.887 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:14:38.931 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst
+[exit 0, 0.0s]
+namespace/e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst created
+
+
+00:14:38.973 $ .bin/helm-pr1 install r charts/v2-annotated --namespace e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 0.6s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:14:39 2026
+NAMESPACE: e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:14:40.609 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst -l owner=helm,name=r -o json
+[exit 0, 0.0s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLzZSV2YzUGJLaGI5S2d6dlh5dVI1TWl0TmZQK3NQeHFXV2wrTkdraTJWcS9lUU9JU01RSUdJSHNPQmwvOXgxSW5LVHRibmZhOWNnekF1NDluSE1SQjU2Z1FDMkZNZXpnQURKeEoySDhCTzlZcDgwL0ZWVmM3bWdGWXhqNjRjZ0xRaThZM2dUak9EaUpoK01qL3lRYVJSODhQNHA5SHc0Z1I3K2NVbEZOT3FZTWt3TEdNQlBhSU00QmthM2kxRkE0Z05vZzAyc1l3MWZjL1FDU0JuWEdzbXlwUVJVeXlMNi9pTmlFSGhKQ0dtUm9CUWR3UXp2OURPNGZCVWMvVG5rZGpNQW1CQTRSYkpscFFOM0pYb0VYRENhRkJoNW9lMjNBVm5icjV4REZFUlBBODdhSW1RSG82RDBsNXFYNXArd3Eycm1wa1dMNTYreWIwRTJ0cUtpb0lJeHFHUC9ybGJQdThYK2sybEVsTlRPeTI4RVkzakZPNCtOangxUWZQNmRRZ1RDM3RUWmRUL2QvN3dlUVM3S0dzZWc1SDBCRFc4V1IrWGF1MTg1anBOVFJEclhjRW5NMWhOa3VLYzVaY28vUzJhNmFKa08wdUpaWld1M3dNTjltNmF6SDdkaGZMcTRWRHFQSGJPclhKR3cyVmZHd3p1YlZoclM2cmtMdW8ybXl4ZWxNWVRZeFo0dXFRWXVyejh0Rm92STIzNUdRYi9DOXJKZUxaRXQyNC9EOFNuV29pTmFYTFBsVUxoS05oOXlVUmVSUDI0Qlg2V3k5WEZ3M2w3V3NzelJxY0hFN3l1WkpROXE4cjZaQlErYVR6OWswYVhBYmJhcDA1cU5pM0pOSCtUbWJUdW9zYlRoTy9aNkU5WWEwK1NNZTVydGxlR3ZLNGVtbVdreEdXVHJia29sNkpHbCs3L0RucDV5a0Qyb1p6aDR2MmVSaHlpWTFDWE5kRmhjK0htWWoyODZtaVZrdXJ1L1JwNGRtMmVhYVBNcWFock10K1V2V0pKM3RMTyt6WXJZbGM5L3k4c3Npc0hYd3k1c0RwKzgwVFIybVhoYW5ITS9QUjluY1dFM2ZhVXpHTDNPL2NYM084OHZGcVVGRjFGUXAzK0IxdFZzV0YvdzJ6WGVvR0s5dncvd2VoOUhhY2p5ZnZPYllQbjlaOEw1Y25ENitZZG0vWCtOMlpzb2JXVmRoenFiczBPL3lGQzVtd283Um9hN1BlTm5nZWM3SkxucnUvNXFNNzY3ZVkwMXFWQVJOR2VaWFZmR2diOU94UnNWRmRNbVMwM0lkYmFwWnNpc1hGeHlMcTg5blgzMHpiV2RibEplY2lBdUZ3NU5STmw4K1RGdWpjSHMxeWo1ZGJIQmJxdElQR2pKUnBseGNOMlU2ODVldXBrbS9MQUoreVpMdGNuRnE4VXlaWnYvSE4zSGRWT21NTFJjWGZOcmE5MDkyVGU1eEdHeHhHRm44YjJMdXJ1U2ZjQUJiV1JuVzBvUGIrV012L0hBVER1TndHUHNmajRJUC9zbEpGQTQvZXY2Sk5iejkzd080UWJ5M1cvSUpzaGJWTmxQVVREekV3Vkg0d1VOY01lRjhyOGMycE9ZU0l3N2pwLzNnSitINy9RQnEwdEFXSGJiK2MrdU5uTy83Z2VlZUc5K1AzVlBDZ2ZNVWZjajVUa3Jnb3NNZ2pxSTQrbmcwSGdmUnlYZ1l2VmozZmdCYkpOZ2QxUWJHMFBPOGxmZ0RmSlY5UjJnTTNudndPOE02ZnZNZTNXUG5QU3Z4NXBJeDJBUXJzV2FpaXNGVWlqdFdueU8xRWdlUGoxY0NBR3RpTWVnODNXUGJmT2ZTYmhpQWh2TDJTRGZISGRXT2pPZnNQQWE2eCs1dEpWNng3Q2tqQlJYR2pUcWFLN0VTUDlQeW8zbituZ0NGT2lxTVYvMmlDSXVDa2FZdklzRFRPd21Ic2YzdmFQZ0Q1UC96RE5TTjdIbjFYMDdCYjh1QWxOTEhiN1g0eXgzZExSWG1aOFZBU3YxYU5WeUNWcFM0dUk0cXpnalNNUWhzVTFOT2laSGRDMGFMREduT0VLWmN4K0FKS2ZWKzJyMk5PWlRsa1BDZXAvM3hueVVEOE1yRC9nenRXaWFjaUxSRGhINmhIWlBWVjBxa3FIUU0vRU1ja2NJZ0ptaW5YMU1COEY3S3NxWDRyUk1BdC90ajhNUG0veUhtUzgvNUY4a1oyY1VndTd1UTVrdEh0YXY5U3J5L1pRUURkeVhRQ2hHNzUybElQZFVGM2liMDNJZmcyVFgyM0JxN0ZiWmFPYVBhWThLVGducTQ3N1J4dHh6RmQvKzAxRFRTM3ZtMFJuRC83d0VBV2pRWU1sSUtBQUE9"
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:14:39Z",
+                "labels": {
+                    "modifiedAt": "1797207279",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.r.v1",
+                "namespace": "e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst",
+                "resourceVersion": "1717457",
+                "uid": "a18763f1-5438-4d0f-9c3b-d1e7cee954d9"
+            },
+            "type": "helm.sh/release.v1"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:14:40.653 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst --wait=false
+[exit 0, 0.0s]
+namespace "e2e-pr1-v2-chart-with-plain-wait-applies-in-one-burst" deleted
+
+

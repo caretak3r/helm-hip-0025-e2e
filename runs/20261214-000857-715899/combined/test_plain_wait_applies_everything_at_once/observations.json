@@ -1,0 +1,19 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:13:46.390  apply  Deployment/foo",
+      "00:13:46.390  apply  Deployment/bar",
+      "00:13:46.390  apply  Deployment/rabbitmq",
+      "00:13:46.390  apply  Deployment/nginx",
+      "00:13:49.088  ready  Deployment/bar",
+      "00:13:49.096  ready  Deployment/rabbitmq",
+      "00:13:49.108  ready  Deployment/foo",
+      "00:13:49.122  ready  Deployment/nginx"
+    ]
+  },
+  {
+    "label": "apply burst duration (seconds)",
+    "value": 7e-05
+  }
+]

@@ -1,0 +1,25 @@
+00:15:03.492 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-group-sandboxing-parent-and-subchart-use-same-name --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:15:03.535 $ kubectl --context kind-hip0025-e2e create namespace e2e-combined-group-sandboxing-parent-and-subchart-use-same-name
+[exit 0, 0.0s]
+namespace/e2e-combined-group-sandboxing-parent-and-subchart-use-same-name created
+
+
+00:15:03.576 $ .bin/helm-combined install r charts/hip-groups-sandbox --namespace e2e-combined-group-sandboxing-parent-and-subchart-use-same-name --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 13.0s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:15:03 2026
+NAMESPACE: e2e-combined-group-sandboxing-parent-and-subchart-use-same-name
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:15:17.552 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-group-sandboxing-parent-and-subchart-use-same-name --wait=false
+[exit 0, 0.1s]
+namespace "e2e-combined-group-sandboxing-parent-and-subchart-use-same-name" deleted
+
+

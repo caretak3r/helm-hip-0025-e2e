@@ -1,0 +1,30 @@
+00:10:17.511 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr3-readiness-operators-10-5-5-count-less-or-equal --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:10:17.558 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr3-readiness-operators-10-5-5-count-less-or-equal
+[exit 0, 0.0s]
+namespace/e2e-pr3-readiness-operators-10-5-5-count-less-or-equal created
+
+
+00:10:20.605 $ kubectl --context kind-hip0025-e2e patch Probe probe -n e2e-pr3-readiness-operators-10-5-5-count-less-or-equal --subresource=status --type=merge -p {"status": {"count": 5}}
+[exit 0, 0.1s]
+probe.readiness.hip0025.example/probe patched
+
+
+00:10:17.600 $ .bin/helm-pr3 install r charts/hip-readiness-basic -f runs/20261214-000857-715899/pr3/test_readiness_operators_-10-5-5-count-less_or_equal_/values.yaml --namespace e2e-pr3-readiness-operators-10-5-5-count-less-or-equal --wait --timeout 2m --kube-context kind-hip0025-e2e
+[exit 0, 3.1s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:10:17 2026
+NAMESPACE: e2e-pr3-readiness-operators-10-5-5-count-less-or-equal
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:10:21.685 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr3-readiness-operators-10-5-5-count-less-or-equal --wait=false
+[exit 0, 0.1s]
+namespace "e2e-pr3-readiness-operators-10-5-5-count-less-or-equal" deleted
+
+

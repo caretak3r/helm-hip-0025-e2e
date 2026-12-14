@@ -1,0 +1,29 @@
+{
+  "tier": "pr3",
+  "commits": {
+    "feat/hip-0025-v3-readiness": "0c05923486882ee78a41e4d5bcf2f66fc9366f76"
+  },
+  "wiring": [
+    {
+      "name": "base",
+      "file": "wiring/0001-base-chart-v3-lifecycle.patch",
+      "sha256": "63b3cf9459792ad16810b581a6a5e76d606056a71663929bcc6be68e442c350d"
+    },
+    {
+      "name": "readiness",
+      "file": "wiring/0003-readiness-overlay.patch",
+      "sha256": "6b5a4d97847cbea4fe313e940c97494b35e176de7e499c3bc5a0d201e6d76e5c"
+    }
+  ],
+  "base": "3d66be15b64b1b07483b4e3a10a4f0cdbee2cc13",
+  "tree_head": "e73dd48face5e76ca53d84fb1d756607c7762faa",
+  "tree": "fd427c7c6751065e1eae92fa29d34f484c187c1d",
+  "version": "v4.3+ge73dd48",
+  "binary": ".bin/helm-pr3",
+  "binary_sha256": "ad2323989ec82b44e5d786148cd97666541842f83558cfbb526b5b85aa59262d",
+  "go": "go1.27.3",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "build_seconds": 9.5,
+  "rebuilt": true
+}

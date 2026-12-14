@@ -1,0 +1,14 @@
+[
+  {
+    "label": "upgrade timeline",
+    "value": [
+      "00:09:34.590  patch  Deployment/subchart-a",
+      "00:09:38.494  ready  Deployment/subchart-a (new pod)",
+      "00:09:38.630  patch  Deployment/subchart-b",
+      "00:09:42.495  ready  Deployment/subchart-b (new pod)",
+      "00:09:42.542  patch  Deployment/parent",
+      "00:09:45.534  ready  Deployment/parent (new pod)",
+      "00:09:45.608  helm writes release record: deployed"
+    ]
+  }
+]

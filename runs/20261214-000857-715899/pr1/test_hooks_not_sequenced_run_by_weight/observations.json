@@ -1,0 +1,31 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:13:26.261  create Job/hook-weight-minus-5 (pre-install, weight -5)",
+      "00:13:29.249  create Job/hook-weight-5 (pre-install, weight 5)",
+      "00:13:32.147  apply  Deployment/first",
+      "00:13:35.075  apply  Deployment/second"
+    ]
+  },
+  {
+    "label": "hook templates",
+    "value": [
+      "hip-lifecycle-hooks/templates/hooks.yaml"
+    ]
+  },
+  {
+    "label": "plan manifests",
+    "value": [
+      "hip-lifecycle-hooks/charts/first/templates/deploy.yaml",
+      "hip-lifecycle-hooks/charts/second/templates/deploy.yaml"
+    ]
+  },
+  {
+    "label": "hook last_run phases",
+    "value": {
+      "hook-weight-minus-5": "Succeeded",
+      "hook-weight-5": "Succeeded"
+    }
+  }
+]

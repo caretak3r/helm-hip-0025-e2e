@@ -1,0 +1,25 @@
+00:13:55.212 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr2-subcharts-dag-order-and-gating --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:13:55.261 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr2-subcharts-dag-order-and-gating
+[exit 0, 0.0s]
+namespace/e2e-pr2-subcharts-dag-order-and-gating created
+
+
+00:13:55.303 $ .bin/helm-pr2 install r charts/hip-subcharts --namespace e2e-pr2-subcharts-dag-order-and-gating --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 8.8s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:13:55 2026
+NAMESPACE: e2e-pr2-subcharts-dag-order-and-gating
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:14:05.174 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr2-subcharts-dag-order-and-gating --wait=false
+[exit 0, 0.1s]
+namespace "e2e-pr2-subcharts-dag-order-and-gating" deleted
+
+

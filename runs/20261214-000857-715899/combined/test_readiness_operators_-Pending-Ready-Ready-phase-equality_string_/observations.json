@@ -1,0 +1,26 @@
+[
+  {
+    "label": "equality string operator",
+    "value": "=="
+  },
+  {
+    "label": "phase changes",
+    "value": [
+      [
+        "00:17:12.428",
+        "Ready"
+      ]
+    ]
+  },
+  {
+    "label": "install completed",
+    "value": true
+  },
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:17:12.428  status Probe/probe phase=Ready (test patch)",
+      "00:17:12.432  helm writes release record: deployed"
+    ]
+  }
+]

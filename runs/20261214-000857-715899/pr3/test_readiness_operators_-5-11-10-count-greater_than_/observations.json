@@ -1,0 +1,26 @@
+[
+  {
+    "label": "greater than operator",
+    "value": ">"
+  },
+  {
+    "label": "count changes",
+    "value": [
+      [
+        "00:10:24.886",
+        11
+      ]
+    ]
+  },
+  {
+    "label": "install completed",
+    "value": true
+  },
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:10:24.886  status Probe/probe count=11 (test patch)",
+      "00:10:24.891  helm writes release record: deployed"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+00:17:23.127 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-install-rejects-object-jsonpath-result --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:17:23.171 $ kubectl --context kind-hip0025-e2e create namespace e2e-combined-install-rejects-object-jsonpath-result
+[exit 0, 0.0s]
+namespace/e2e-combined-install-rejects-object-jsonpath-result created
+
+
+00:17:25.218 $ kubectl --context kind-hip0025-e2e patch Probe probe -n e2e-combined-install-rejects-object-jsonpath-result --subresource=status --type=merge -p {"status": {"metadata": {"key": "value"}}}
+[exit 0, 0.1s]
+probe.readiness.hip0025.example/probe patched
+
+
+00:17:23.213 $ .bin/helm-combined install r charts/hip-readiness-basic -f runs/20261214-000857-715899/combined/test_install_rejects_object_jsonpath_result/values.yaml --namespace e2e-combined-install-rejects-object-jsonpath-result --wait --timeout 30s --kube-context kind-hip0025-e2e
+[exit 1, 2.1s]
+Error: INSTALLATION FAILED: resource Probe/e2e-combined-install-rejects-object-jsonpath-result/probe not ready. status: Failed, message: custom readiness expression error: evaluating success expression "{.metadata} == {}": JSONPath result is an object or array: object comparisons are not supported
+
+
+00:17:25.290 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-install-rejects-object-jsonpath-result --wait=false
+[exit 0, 0.0s]
+namespace "e2e-combined-install-rejects-object-jsonpath-result" deleted
+
+

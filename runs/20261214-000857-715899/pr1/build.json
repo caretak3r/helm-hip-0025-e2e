@@ -1,0 +1,29 @@
+{
+  "tier": "pr1",
+  "commits": {
+    "feat/hip-0025-v3-subcharts": "9782c4182f0e01a428abc7615717e82495affefa"
+  },
+  "wiring": [
+    {
+      "name": "base",
+      "file": "wiring/0001-base-chart-v3-lifecycle.patch",
+      "sha256": "63b3cf9459792ad16810b581a6a5e76d606056a71663929bcc6be68e442c350d"
+    },
+    {
+      "name": "ordered",
+      "file": "wiring/0002-ordered-overlay.patch",
+      "sha256": "d040d30b9482618d74114338cce11571048cc3dd6d0ce2972f8795c3f79c257f"
+    }
+  ],
+  "base": "3d66be15b64b1b07483b4e3a10a4f0cdbee2cc13",
+  "tree_head": "3d1601d419c1b5352a8ebdad73c04da4568c1e3d",
+  "tree": "05d3da77a0c9b30dafa3e28690dd6504b05074e0",
+  "version": "v4.3+g3d1601d",
+  "binary": ".bin/helm-pr1",
+  "binary_sha256": "5ae0d568b0da5d24c33600337a74f1e8c3c718f16941e194343124258602a2a1",
+  "go": "go1.27.3",
+  "goos": "darwin",
+  "goarch": "arm64",
+  "build_seconds": 9.4,
+  "rebuilt": true
+}

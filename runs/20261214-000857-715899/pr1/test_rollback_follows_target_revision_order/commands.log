@@ -1,0 +1,112 @@
+00:09:55.987 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-rollback-follows-target-revision-order --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:09:56.038 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr1-rollback-follows-target-revision-order
+[exit 0, 0.0s]
+namespace/e2e-pr1-rollback-follows-target-revision-order created
+
+
+00:09:56.080 $ .bin/helm-pr1 install r charts/hip-lifecycle --namespace e2e-pr1-rollback-follows-target-revision-order --set global.rev=1 --set c.enabled=false --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 11.5s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:09:56 2026
+NAMESPACE: e2e-pr1-rollback-follows-target-revision-order
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:10:07.575 $ .bin/helm-pr1 upgrade r charts/hip-lifecycle --namespace e2e-pr1-rollback-follows-target-revision-order --set global.rev=2 --set c.enabled=true --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 20.2s]
+Release "r" has been upgraded. Happy Helming!
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:10:07 2026
+NAMESPACE: e2e-pr1-rollback-follows-target-revision-order
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+
+
+00:10:27.740 $ .bin/helm-pr1 rollback r 1 --namespace e2e-pr1-rollback-follows-target-revision-order --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 12.3s]
+Rollback was a success! Happy Helming!
+
+
+00:10:41.043 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-rollback-follows-target-revision-order -l owner=helm,name=r,version=1 -o json
+[exit 0, 0.1s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLyt4WWJYT2JPaGIrSzR6MnkrNE1KTHpFVHMzTS9XQTdOU1pKMDhSSmpVMmQ2VWhDQmlWQ1VDUnduSXovKzQ0Z0prN3I5dmEydDd0ZnJzZVpBRDR2enpublFVZEhUNEREbEFBWEZFQUhsQzh6NEQ2QkpTMkUvQlNSbkdWckVnRVgyS2JkTlN6YnNKd2JxK2VhUGJmVFBiQ2NydU00aHRseFRSUG9nTUcvckJJUmdRdWFTNXB4NEFKUjVxUVFKQ0tSaHRZYUp5dXRJSXhBUVlBT2hJU3lGSytFd0VZSE9JR0ZWSUJUSW1FRUpWVFh6L0VrTkRjWVhSSzh4a3lacUVnaEdrZm1nWFh3dGZ0TFdCQXV0UldWaVNiSTU1SndUQ0pObEtoMklqU29HWXZTTkIyaW9mWXFiM1NXV2FHMXJqUkpoQlRhdjhzOExtQkVkSzNrbEFzSkdkTzFJbU1NUVh6L0g2QURtTk5wQzZseTFCUE9Nd2tWSEtIaVNBaExEMFJ5R0pHYzhFZ1lHVDlzMFFBWGZGd0F0QUMzS2cyTkJPR1lFZ0hjajIwSzRONndDNUpuZ3Nxc1dBTVhMQ2tqN3VGaFkvVlFLUkFPRVZNVmxFVkpObnByRFAxVlkraExZenA0Q1FXNEh3RUV0NXZialE1WWh1K0J5MHZHZENCSm1qTW9YOGZSUGp6OHRNcUtlNWJCNkVEbVRKV3dyamtnanBEKzhNMW5mM3doa0lNbFRxZEpPTDZQSjk1MGhieGVCd1hUTWhvT1V1VDRNZkpZR2dZWG5ibjl3UHp4aEdGbjh2aWU5clBRWTNmUnNFOXgycXVpb1IrZkR2c1VwU01aWHZ1eHoyTjZkdDMvZkw3dXkrWE1QS3Y5ZVJNV3Bxd01yL3MwdkRsbDV6eXFjQ29Gc2tmMzUrbERIcWJUT3hKY0NLVi9Qck42dzNTMGd0T1FZWDZSSS91bzYzdWpGUjYvcTZLN3QyZlFabVY0a3IzRzI4OWxPSnNrb1RjeTV6ZlptVDhjbFBQQVl1L3A0SmlzKzJXRGJkQmJYbVd4NzQxS2xQYk0rV3lTSTd2eitEN09Zbi9ZajNFNnRiZnlUVnlkWUI0OFdPSHNYUm5hRDlVOEhZbHpmc29pT25qamowY1djaWJNSDF1OUliOVloY0c3N3BEV05sYklZM2Z6MmJ1dWYvSlc0WGdNZ3djMmR5WVZ2bE80K3JIdldVbmtYV1EzM29pR3djT2o4am1mRFZaZllaMlpTdDhNQTJ1RnZKRVozclQ2TFBKRzkvUFpKTmxpOTRjRE1ROU9HUnEvNi9wam1lQnhYLzAvOW9lZE9nOEs1L0txbFUxUTJxa2liMlRDb0ZmaXgyZTd6Vy9yY0RiZjZxNlIzVFBQV1ppZzhaVGhkWWNqcjBmbndhcFV1ZkxIcXhqUHBsWGtmWWdiclAzWUg3L2tvcm1mTUp4YU9Vb2JYeFBuTkpuYjA2dHdkcG9qZTNJVEJoY1ZTbXRPclZvZDc2SkNmSkxBb01NdzM3RTE3TWZuMTIxZG5URHdkM0FyUFNiblFjUytWVU1ZV0VsbzcyRDlRdS9EZUNyUWFGQ3ArcEdiTEw0T3d2ZkltVnpoZFBvWUJoMXpGMGVkcDJCMFgyTjBMcTV3MnFOdGZYYis0SGhpNHJjUmkwNnltRGlESlBMaXJqOThJL3p4b01MOHF1dWZ4S3VYdXJTMmM1UXlFd1lqTWZHbVlqNWpPM25hSDF2ekRyTzNZZkNRa0MzUFg5dGM3Y241dzVETDQvUHJBVVBwVmZQZXhYLzhBWFNRWnBHa0tkazJKck5uMkVjM3R1T2FsbXYxRHV5dWJWdjJzV2taNXBIcVRSdDl6K0xUclBZSGE1aStYbnBpR0hUdTBIaDYveU5Md1prM3llZk9WZXp6MHdvNVY5UWZIc1YrMmtsUThJSDZ3OVBWZkhiS0VMK2laMDNJMzRadXV4M1ZWZy9NanQzdDJyMFg2TGM2cUNBclNkMUU2bzRZc3d4QnBxNEtVZ0VYV0twcDBCVEd5aWFQS1g5d3JRUDcySUFzcDV6VXF6cU0xaWVFd1RWd25ZME8wTjlpQlN2ZHRpTXNJUk5rby8rNldZRVRrc0p0QTJudVhsSm1taW96Nm50am1tNzlEWUZldHlxeDFma1dOeFE5amc3c2p0TjFPa2ZIblpZYkFHZDhTV09GK1lkaXNqWWJIYVNRMHlVUkVyakFNSXdGLzVkMm5aVUZKcTcyYXFmU3R1TERGK0kxdTZxYWVBditzbTl3TlpqbjRyQ3lGdnllOHNqVlRtcTVsSEM1NE5zZGtidmdtcWFvN0xaN0dRT3FaenU3alZwRzB3cFN1ZG9DV0F1dzRDSW51SDVja0p4UkRJV3JXZXBXRUVhd3pJcG5sUlJLbkp4RFJKaHd0U2VZNTd0ZU5rcG1HOFZXWVJlVytyRHZLV3ZhUHB4ZllsWDNMVjcxa2FSSUthOTF2QUppY2trS21rWFhCR2M4RXE1bWJ1Vnd4aVdrbkJTN2xvM25iSzBJZW5tb2FUVWpYZTByUW40bGMxa3lkcGt4aXRldTVpOHZNbmxaRUZHWDVFVlFVWmh5SXNSbGtTSGk3djZrYVltVXVVZWtxejNsVUNhdWRxaHJlVlpJVjN0amJsNUxVazRsaGF4K0Y5cm9uTmN5K2V2WXJRVmY4Qi9oSC9xTi9FUC9FLzZoWCtFZitvZC8veWYrN2UyM3YwSzd4c3p2cEZ6ajRTZm90cVA0RDlWK0M5V0FEbklHdVdyRjdmQnE2WUNSaXJCbXhsU2U5eHdYUkNSWHowMGRiTmVFZ1NwOFBaaldvNnYrRVNCd2U2c0RFc1hQNCtxeXlOTG5zVnRtOWNpc05tTk5rVSthMGZkOVBma2ljTHZSOTd2ZUhjV2ZNVmgvSm90MlpXOTFnRnFrVDgwUnllVVBPdEtCZXFPQUMwcmVIb0VBWmE4b0tDbTJVL3gySjlNNG9Ed2lEM1dpdmh2Ty9uWUNOblVpL2hRaytudEFXdDhIaVg0TzVDdTIvRFEyK3h2WTlzOGZtK2JvWkpmVDZsMFdPY1FFdUlEWXhNZ0x5OWdlT0JuTGpMRnNKUXdKaTVoSW95QVZWWXBHVmtTa3FFK2pjcmIrbEJLWlpBcStFQkJzL2pzQW1uaWk2eHNVQUFBPQ=="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:09:56Z",
+                "labels": {
+                    "modifiedAt": "1797207007",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "superseded",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.r.v1",
+                "namespace": "e2e-pr1-rollback-follows-target-revision-order",
+                "resourceVersion": "1712251",
+                "uid": "f5536d33-6f64-45c6-b573-6f062f8cd1ea"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:10:41.097 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-rollback-follows-target-revision-order -l owner=helm,name=r,version=3 -o json
+[exit 0, 0.0s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLyt4WWJYUGFPaGIrS3g3dGw5MFpRL3dTU05ITS9RQ2tHQ2RwbXBBVWcwdW1JOG5DVmlMTHJpVkRTSWIvdmlNN09LUk5lN3Z0N2Q0dmx5RVQyNXlYNTV6eldFZEhqMENnbEFJSUNtQUNKcFlaZ0k5Z3lRcXBQa1UwNTltR1JnQUN4M0s2TGR0cDJlNjEzWU5XRDNhNmJkdnR1cTdic2pyUXNvQUpPUHFlaW0xQjU2aDkxSE1keDI1VUlpcEp3WExGTWdFZ21HU2NZMFR1REpVWk5qQ0JWRWlWRWtEUUdEVkI4U1R6cWFBckppczllMnNDa3FCQ2FlQXBWU2hDQ3VucnA3Z1NscmM0VzFLeUlad0NFNnhvVVNzQ3EyMjN2NFp4Z1FvcWxMRm1LakVrL1Z4U1FXaGt5QkpYVHFTQmpOYWl0Q3lYR3JpNXltdWRaVllZalN0RFVhbWs4ZTh5andzVVVkTW9CUk5TSWM1Tll4ZkdmNEFKVU02bURhU1ZxNThJa1NtazRVZ2RSMEo1MnBiSlFVUnpLaUxaeXNSQmd3WkE4SEVCOEFMY2dLMEphZ2txQ0tNU3dJOU5DdENyWVJjMHp5UlRXYkVCRUN3WnAvRGdvTFo2b0JXb1FKanJTcXFpcEZ1ek1ZYi9WMlA0UzJNbWVBNEZ3SThBZ1p2dHpkWUVQQ04zQUlxU2N4TW9tdVljcVpkeE5BOFBQcTJ6NG81bktHcXJuT3NTVmpVSDFKWEtINzc1N0kvUEpYYUpJdWswQ2NkMzhjU2JyckhYNitCZ1drYkRRWXBkUDhZZVQ4UGd2RE4zN3JrL25uRGlUaDdlczM0V2V2dzJHdllaU1h1cmFPakhKOE0rdytsSWhWZCs3SXVZblY3MVA1OXQrbW81czA0cmY5NkVoeWt2dzZzK0M2OVArSm1JVmlSVkVqdWp1N1AwUGcvVDZTME56cVhXUDV2WnZXRTZXcU5weUlrNHo3RnoyUFc5MFpxTTM2MmkyN2VueU9GbGVKeTl4TnZQVlRpYkpLRTNzdWJYMmFrL0hKVHp3T2J2MmVDSWJ2cGxqVzNRVzE1bXNlK05TcHoyclBsc2ttT244L0Erem1KLzJJOUpPblYyOG5WY25XQWUzTnZoN0YwWk92ZXJlVHFTWitLRVIyend4aCtQYk94T3VEKzJlME54dmc2RGQ5MGhxMnlzc2NkdjU3TjNYZi80cmNieEVBYjNmTzVPVnVSVzQrckh2bWNua1hlZVhYc2pGZ2IzRDlybmZEWllmNFYxWm1sOUt3enNOZlpHVm5qZDZQUElHOTNOWjVOa2g5MGZEdVE4T09GNC9LN3JqMVZDeG4zOS84Z2ZkcW84YUp6THkwWTJ3V2xuRlhrakN3Vzlranc4MmExLzI0U3orVTUzZzUyZWRjYkRCSStubkd3NkFuczlOZy9XcGM2VlAxN0haRFpkUmQ2SHVNYmFqLzN4Y3k3cSt3a25xWjNqdFBZMWNVK1N1VE85REdjbk9YWW0xMkZ3dnNKcHhhbDFvK09kcjdDWUpDam9jQ0wyYkEzNzhkbFZVMWMzRFB3OTNGcVBxM2tROFcvVkVBVjJFanA3V0wvUSt6Q2VTandhckhUOTZIVVdYd1hoZSt4T0xrazZmUWlEanJXUG84cFRNTHFyTUxybmx5VHRzYVkrZTM5b1BMSEkyNGhIeDFsTTNVRVNlWEhYSDc2Ui9uaXdJdUt5NngvSDYrZTZOTFp6bkhJTEJTTTU4YVp5UHVON2VYbzl0dm9kNW0vRDRENmhPNTYvdExsK0plZjNRNkdPenE0R0hLZVg5WHNYLy9FSE1FR2FSWXFsZE5lZ3JGN0xPYngyWEdqWjBPNjFuYTdqMk02UlpiZXNROTJqdHVZcmkwKzkycmMzS0gyNTlNUW82TnppOGZUdVI1YUNVMitTejkzTDJCY25LK3hlTW45NEdQdHBKOEhCQitZUFQ5YnoyUW5INHBLZDFpRi9HN29ETzdvanQ2Mk8wKzA2dldmb055WllJVjdTcW9sVUhUSG1HVVpjWHhWMEJTQ3dkZE5nS1lxMVRSRXpjUS90dG5QVVFqeG5nbGFyT29vMng1U2pEWUR1MWdUNEw3RkN0RzdURVphSVM3bzFmOTJzSkFsTjBhNkIxSGZQS2JNc25Sbjl2YllzV0gxRFlGYXRTdTUwdnNVTlRZL0R0dE54dTI3bjhLalRjQU9RVEN4WnJESC9VRXoyZG11Q0ZBbTJwRklCQ0ZxdDFrTDh5N2pLeW9KUWFMellxVFN0K09DWmVQVkdxQ0xlUWp6dkc2Q0I4bHdlck95RnVHTWlnc1p4SlpkU29SWml0eU9DQzJFWW1zcXcyY3Uwa0g2MnQ5dW9aQXlqb0N0b0xJQzlBQXNoYzBxcXh3WE5PU05JUXNQV3Q1SnlTbFJXUEtta1NKSGtER0hLSlRRZVVaN3ZlOWxxbVYwVU80VjlXUHJEdjZkc0dLL2gvQktydm0vdzZvK2lSY3BFcGVNVmlOQUxXckFzdXFJa0U1R0VocldUSTVsUWlBbGE3RnR1UFdWclRmSHpROE9vR0FtTnJ3ajVsY3hGeWZsRnhoblpRTU5mbm1mcW9xQ3lLc216b0tZd0UxVEtpeUxERk83L1pCaUpVcmxIRlRRZWM2UVNhQnlZUnA0VkNocHZyTzFMU1NhWVlvaFg3MElUbmZ0U0puOFp1NzBRQy9Fai9NTy9rWC80LzhJLy9Ddjh3Ly93NzIvaTM2djk5bGRvVjV2NW5aU3JQZndFM2ZZVS82SGFiNkVhTUVIT2tkQ3R1QmxlYlJOd3VxSzhuakcxNTFlT0N5S2E2K2VXQ1hacndrQVh2aHBNcTlIVi9BZ3d1TGt4QVkzaXAzRjFXV1RwMDlpdHNtcGsxcHV4dXNqSDllajd2cHA4TWJqWm1xKzczaC9GbnpEWWZ5YUw5MlZ2VElBYnBJLzFFY25GRHpveWdYNmpBQVNsYUk1QWdMWlhGSXdXdXlsK3Q1T3BIVEFSMGZzcVVkOE41L1YyQXJaVkl2NFVKUDVyUU5yZkI0bC9EdVFMdHZ3ME51Y2IyRjZmUDdiMTBVbkRhZGVzNWhXWkkwSUJCTlNocmJ5d1c3c0RwOVl5NHp4Ynk1WkNSVXhWYTNlTTFzcUtpQmJWYVZUT041OVNxcEpNdzVjU2dlMS9Cd0Q0blBJUkl4UUFBQT09"
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:10:27Z",
+                "labels": {
+                    "modifiedAt": "1797207007",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "3"
+                },
+                "name": "sh.helm.release.v1.r.v3",
+                "namespace": "e2e-pr1-rollback-follows-target-revision-order",
+                "resourceVersion": "1712610",
+                "uid": "9b2cad74-6b4a-45bb-9108-a1da40043de1"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:10:41.144 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-rollback-follows-target-revision-order --wait=false
+[exit 0, 0.0s]
+namespace "e2e-pr1-rollback-follows-target-revision-order" deleted
+
+

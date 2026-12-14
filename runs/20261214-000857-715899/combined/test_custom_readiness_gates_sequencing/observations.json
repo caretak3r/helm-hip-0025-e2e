@@ -1,0 +1,10 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:09:14.980  apply  Probe/gate (group first)",
+      "00:09:19.867  status Probe/gate phase=Ready (test patch)",
+      "00:09:19.884  apply  Deployment/app (group second, depends on first)"
+    ]
+  }
+]

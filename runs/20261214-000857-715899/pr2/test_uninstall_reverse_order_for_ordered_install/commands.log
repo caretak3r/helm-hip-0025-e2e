@@ -1,0 +1,30 @@
+00:09:38.685 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr2-uninstall-reverse-order-for-ordered-install --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:09:38.734 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr2-uninstall-reverse-order-for-ordered-install
+[exit 0, 0.0s]
+namespace/e2e-pr2-uninstall-reverse-order-for-ordered-install created
+
+
+00:09:38.776 $ .bin/helm-pr2 install r charts/hip-lifecycle --namespace e2e-pr2-uninstall-reverse-order-for-ordered-install --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 10.7s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:09:38 2026
+NAMESPACE: e2e-pr2-uninstall-reverse-order-for-ordered-install
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:09:49.517 $ .bin/helm-pr2 uninstall r --namespace e2e-pr2-uninstall-reverse-order-for-ordered-install --kube-context kind-hip0025-e2e
+[exit 0, 0.4s]
+release "r" uninstalled
+
+
+00:09:50.921 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr2-uninstall-reverse-order-for-ordered-install --wait=false
+[exit 0, 0.1s]
+namespace "e2e-pr2-uninstall-reverse-order-for-ordered-install" deleted
+
+

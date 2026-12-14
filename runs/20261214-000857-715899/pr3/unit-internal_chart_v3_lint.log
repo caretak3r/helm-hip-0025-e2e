@@ -1,0 +1,74 @@
+$ go test -list . ./internal/chart/v3/lint/
+TestBadChartV3
+TestInvalidYaml
+TestInvalidChartYamlV3
+TestBadValuesV3
+TestBadCrdFileV3
+TestGoodChart
+TestHelmCreateChart
+TestHelmCreateChart_CheckDeprecatedWarnings
+TestSubChartValuesChart
+TestMalformedTemplate
+ok  	helm.sh/helm/v4/internal/chart/v3/lint	0.367s
+# helm.sh/helm/v4/internal/chart/v3/lint.test
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000003.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000004.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000005.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000006.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000007.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000008.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000009.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000010.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000011.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000012.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+ld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-2279615304/000013.o) was built for newer 'macOS' version (27.2) than being linked (26.5)
+
+$ go test -json -count=1 ./internal/chart/v3/lint/
+{"ImportPath":"helm.sh/helm/v4/internal/chart/v3/lint.test","Action":"build-output","Output":"# helm.sh/helm/v4/internal/chart/v3/lint.test\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000003.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000004.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000005.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000006.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000007.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000008.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000009.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000010.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000011.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000012.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\nld: warning: object file (/private/var/folders/10/9lylcxg10rd17gqmylhpw3740000gn/T/go-link-666956517/000013.o) was built for newer 'macOS' version (27.2) than being linked (26.5)\n"}
+{"Time":"2026-12-13T19:09:10.599945-05:00","Action":"start","Package":"helm.sh/helm/v4/internal/chart/v3/lint"}
+{"Time":"2026-12-13T19:09:10.931329-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadChartV3"}
+{"Time":"2026-12-13T19:09:10.931419-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadChartV3","Output":"=== RUN   TestBadChartV3\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.933733-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadChartV3","Output":"--- PASS: TestBadChartV3 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.933749-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadChartV3","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.933786-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidYaml"}
+{"Time":"2026-12-13T19:09:10.933797-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidYaml","Output":"=== RUN   TestInvalidYaml\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.935509-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidYaml","Output":"--- PASS: TestInvalidYaml (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.935523-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidYaml","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.935527-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3"}
+{"Time":"2026-12-13T19:09:10.935529-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3","Output":"=== RUN   TestInvalidChartYamlV3\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.936337-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3","Output":"    lint_test.go:104: [[WARNING] Chart.yaml: failed to strictly parse chart metadata file\n"}
+{"Time":"2026-12-13T19:09:10.936353-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3","Output":"        \terror converting YAML to JSON: yaml: unmarshal errors:\n"}
+{"Time":"2026-12-13T19:09:10.936356-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3","Output":"          line 3: key \"apiVersion\" already set in map [ERROR] Chart.yaml: apiVersion 'v1' is not valid. The value must be \"v3\" [INFO] templates/: directory does not exist]\n"}
+{"Time":"2026-12-13T19:09:10.936398-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3","Output":"--- PASS: TestInvalidChartYamlV3 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.936404-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestInvalidChartYamlV3","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.936407-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadValuesV3"}
+{"Time":"2026-12-13T19:09:10.936409-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadValuesV3","Output":"=== RUN   TestBadValuesV3\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.937182-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadValuesV3","Output":"--- PASS: TestBadValuesV3 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.937231-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadValuesV3","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.937238-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadCrdFileV3"}
+{"Time":"2026-12-13T19:09:10.937241-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadCrdFileV3","Output":"=== RUN   TestBadCrdFileV3\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.938455-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadCrdFileV3","Output":"--- PASS: TestBadCrdFileV3 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.938476-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestBadCrdFileV3","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.93848-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestGoodChart"}
+{"Time":"2026-12-13T19:09:10.938481-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestGoodChart","Output":"=== RUN   TestGoodChart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.943971-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestGoodChart","Output":"--- PASS: TestGoodChart (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.943995-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestGoodChart","Elapsed":0.01}
+{"Time":"2026-12-13T19:09:10.944015-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart"}
+{"Time":"2026-12-13T19:09:10.944018-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart","Output":"=== RUN   TestHelmCreateChart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.962925-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart","Output":"--- PASS: TestHelmCreateChart (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.96295-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart","Elapsed":0.02}
+{"Time":"2026-12-13T19:09:10.962955-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart_CheckDeprecatedWarnings"}
+{"Time":"2026-12-13T19:09:10.962963-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart_CheckDeprecatedWarnings","Output":"=== RUN   TestHelmCreateChart_CheckDeprecatedWarnings\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.975919-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart_CheckDeprecatedWarnings","Output":"--- PASS: TestHelmCreateChart_CheckDeprecatedWarnings (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.975951-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestHelmCreateChart_CheckDeprecatedWarnings","Elapsed":0.01}
+{"Time":"2026-12-13T19:09:10.975967-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestSubChartValuesChart"}
+{"Time":"2026-12-13T19:09:10.975977-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestSubChartValuesChart","Output":"=== RUN   TestSubChartValuesChart\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.977796-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestSubChartValuesChart","Output":"--- PASS: TestSubChartValuesChart (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.97781-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestSubChartValuesChart","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.977815-05:00","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestMalformedTemplate"}
+{"Time":"2026-12-13T19:09:10.977816-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestMalformedTemplate","Output":"=== RUN   TestMalformedTemplate\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.980266-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestMalformedTemplate","Output":"--- PASS: TestMalformedTemplate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.980282-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Test":"TestMalformedTemplate","Elapsed":0}
+{"Time":"2026-12-13T19:09:10.980285-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-13T19:09:10.981758-05:00","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Output":"ok  \thelm.sh/helm/v4/internal/chart/v3/lint\t0.382s\n"}
+{"Time":"2026-12-13T19:09:10.981778-05:00","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint","Elapsed":0.382}

@@ -1,0 +1,31 @@
+[
+  {
+    "label": "install exit code",
+    "value": 0
+  },
+  {
+    "label": "resource applies",
+    "value": [
+      [
+        "00:10:46.574",
+        "ConfigMap/r-sub"
+      ],
+      [
+        "00:10:46.574",
+        "ConfigMap/parent-db"
+      ],
+      [
+        "00:10:46.583",
+        "Deployment/parent-app"
+      ]
+    ]
+  },
+  {
+    "label": "burst duration (seconds)",
+    "value": 0.008882
+  },
+  {
+    "label": "release record has plan",
+    "value": false
+  }
+]

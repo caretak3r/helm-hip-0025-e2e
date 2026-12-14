@@ -1,0 +1,15 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:13:50.399  apply  Deployment/nginx",
+      "00:13:50.416  apply  Deployment/rabbitmq",
+      "00:13:53.086  ready  Deployment/nginx",
+      "00:13:53.090  ready  Deployment/rabbitmq",
+      "00:13:53.133  apply  Deployment/bar",
+      "00:13:56.101  ready  Deployment/bar",
+      "00:13:56.242  apply  Deployment/foo",
+      "00:13:59.134  ready  Deployment/foo"
+    ]
+  }
+]

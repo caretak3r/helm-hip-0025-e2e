@@ -1,0 +1,45 @@
+[
+  {
+    "label": "upgrade timeline",
+    "value": [
+      "00:15:34.720  apply  Deployment/db",
+      "00:15:34.730  apply  Deployment/queue",
+      "00:15:38.513  ready  Deployment/queue",
+      "00:15:38.513  ready  Deployment/db",
+      "00:15:38.645  apply  Deployment/app",
+      "00:15:42.476  ready  Deployment/app"
+    ]
+  },
+  {
+    "label": "db patch-marker",
+    "value": "v2"
+  },
+  {
+    "label": "queue patch-marker",
+    "value": "v2"
+  },
+  {
+    "label": "app patch-marker",
+    "value": "v2"
+  },
+  {
+    "label": "db patched",
+    "value": "00:15:34.720"
+  },
+  {
+    "label": "queue patched",
+    "value": "00:15:34.730"
+  },
+  {
+    "label": "app patched",
+    "value": "00:15:38.645"
+  },
+  {
+    "label": "db ready after patch",
+    "value": "00:15:38.513"
+  },
+  {
+    "label": "queue ready after patch",
+    "value": "00:15:38.513"
+  }
+]

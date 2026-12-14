@@ -1,0 +1,65 @@
+00:09:50.982 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr2-uninstall-after-plain-install-is-not-sequenced --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:09:51.027 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr2-uninstall-after-plain-install-is-not-sequenced
+[exit 0, 0.0s]
+namespace/e2e-pr2-uninstall-after-plain-install-is-not-sequenced created
+
+
+00:09:51.070 $ .bin/helm-pr2 install r charts/hip-lifecycle --namespace e2e-pr2-uninstall-after-plain-install-is-not-sequenced --wait --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 3.5s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:09:51 2026
+NAMESPACE: e2e-pr2-uninstall-after-plain-install-is-not-sequenced
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:09:54.549 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr2-uninstall-after-plain-install-is-not-sequenced -l owner=helm,name=r -o json
+[exit 0, 0.1s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLyt4WWJYUGF1dGI5S3g0OVg1NDdZeE8veENSNDVud0FVb3p6UWdOSk1iaDBPcElzYkNXeTdGb3loSFQ0NzNka0Y0ZTA2WjF6Ym0vdi9YSVlNckhGWGt0cmJ5MjBaYjRDRGpNQ1BGQUNIVkMrem9IM0ZheHBLZVRubUJRczM1RVllTUEyN2E1aDJZYmwzRnM5eit4NXJ0V3hiTWM5UHpOTTF6Tk5vQU1HL3pJa0pnS1h0SkEwNThBREFSY1NNcWJoUENzWWtRVG9RRWdvS3dFODBQTHVkWUJUV0VxbE1pTVN4bEJDZGYwdGlaUVdCcU5yZ25lWUtZSU5LVVhEYm5hc3pvOXozc0tTY0tsdHFVdzFRYjVVaEdNU2E2SkM5U1JDZzVxeHFrelRJUnBxcjRvR3M4NUxyWjFLazBSSW9mMS9WU1FsakltdVZadzI2ZWhhbVRPR0lINzhCOUFCTE9pOGxiUngxQWpudVlSS2psQjVwSVJsSFpHZXhLUWdQQlpHems5YU5jQURIMWNBcmNBblZZWW1nbkJNaVFEZXg3WUU4TTIwUzFMa2dzcTgzQUVQckNrajNzbEp3M3FpQUlSRHhOU3l5YklpZTcwbFEzK1ZESDFQcG9PWFZJRDNFVUR3YWY5cHJ3T1c0MGZnOFlveEhVaVNGUXpLMTNtMGd5ZWZ0M241eUhJWWQyVEIxQkxXYXc2SUkyUXdQUDhTakNjQ09WamliSjVHNDhkazVzKzN5Tys1S0p4WDhYQ1FJU2RJa00reUtKeTRTL3VKQmVNWnc4N3MrVDN0NTVIUEh1SmhuK0tzdDRtSFFYSTU3Rk9ValdSMEZ5UUJUK2pWWGYvTDlhNHYxd3Z6cXA3UG43RW9ZMVYwMTZmUi9TVzc1dkVHWjFJZ2UvUjRuVDBWVVRaL0lPRkVLUHoxd3VvTnM5RVd6aU9HK2FSQTltazM4RWRiUEw3WnhBL3ZycUROcXVnaWY2MjNYOGhvTVVzamYyUXU3L09yWURpb2xxSEYzdFBCR2RuMXEwYmJvTGVlNWtuZ2p5cVU5Y3psWWxZZzIzMStuK1JKTU93bk9KdmJoL2dtTHpkY2hrOVd0TGlwSXZ0cHM4eEc0cHBmc3BnT3pvUHh5RUxPakFWanF6ZmtrMjBVM25TSHRPYllJcDg5TEJjMzNlRGluZEx4SElWUGJPbk1OdmhCNmVvbmdXK2xzVC9KNy8wUmpjS25aelhuY2pIWS9xQjFZU3E4R1lYV0Z2a2pNN3B2OFN6MlI0L0x4U3c5YUErR0E3RU1MeGthMzNTRHNVenh1Sy8rbndWRHQ2NkQwcm1ldHJFcHl0eE43STlNR1BZcS9QeU50L2xzRnkyV0Ird08yVDN6bWtVcEdzOFozcmtjK1QyNkRMZVZxbFV3M2laNE1kL0Uvb2VrMGRwUGd2RkxMWnI3R2NPWlZhQ3NtV3ZtWEtaTGV6Nk5GcGNGc21mM1VUalpvS3oyMUxiRitKTU40ck1VaGk3RC9JaHIyRSt1NzlwMWRhSXdPTkt0Y0V3dXc1ajliQTFoYUtXUmZhVDFPOXlIOFZ5ZzBXQ2oxby9jNThsZEdMMUh6bXlLcy9sekZMcm1zWTY2VHVIb3NkYm9US1k0NjlGMmZZNys0SGhtNG5jeGl5L3loRGlETlBhVGJqQThGOEY0c01GODJnMHVrdTNMdXJUY0JjcVlDY09SbVBsenNWeXdvenE5blZ2ekhXYnZvdkFwSlFlZnYrYmN2bEh6cHlHWFo5ZDNBNGF5YWZPOVMvNzRBK2dneTJOSk0zTG9SbWJQc0UvdmJjY3pMYy9xZGV5dWJWdjJtV2taNXFscVNIdjlqYzJuMmUwN081aTkzbm9TR0xvUGFEeC8vRE5id1pVL0s1Yk9OQW40NVFZNVV4b01UNU1nYzFNVWZxREI4SEs3WEZ3eXhLZjBxa241NTlKdHoxVzl0R082ZHJkcjkxNmtmOUxCQnJLSzFFMms3b2dKeXhGazZxb2tHK0FCU3pVTm1zRkVjZktFOGlmUDZ0aG5CbVFGNWFUZTFXRzh1eUFNN29EbjdIV0EvaU1zV0dIYmpyQ0dUSkM5L3V1MEFxY2tnNGNHMHR5OWxNdzBWV1hVKzk0MHZmb2RBYjF1VmVLQStaazNsRDFPTzdicmRCMzM5TXh0dlFFeXlPbWFDQWs4WUJqR2l2K2ZkcGRYSlNhZTl1clUwYmJWa3hjVE5jZVgya1FyL25JRzhEUllGT0prWTYzNEkrV3hwMTNVY1JuaGNzVVBweHR2eFRWTjJkSnJ6eVVHVkdOSEo0YzZSdE5Lc3ZHMEZiQldZTVZGUVhBOVhKS0NVUXlGcDFucVZoQkdzTXpMYjVBTVNweGVRMFNZOExTdnNDaU9aOW1ybUVNV0I4Q3hMUFZpL3dxc2FXL3AvRjZydW0vMXFwY2taVVo1amZGTGlNa3RLV2tlM3hHYzgxaDRtbm1Jd3ptWGtISlNIak1iMzZxMUplaGxVTk5xZDNuYUQrYjZJZWEyWXV3Mlp4VHZQQzFZVDNKNVd4SlJMOGxMb0xJajVVU0kyekpIeER2K1NOTlNLUXVmU0UvN1drQ1pldHFKcmhWNUtUM3QzTnkvanFTY1NncFo3ZXMyTytkMVRQRTZkMnZGVi96UCtBLzlSditoLzRyLzBLLzRELzN0di8rUi85N3NuYjlpdTRibWQxcXVtZUhmc05zUjhHK3IvUmFySFQrQVducDlQaE1GeEtwdkU1c1lSV2tiN2JPMkFkZVNsRWJCSU9YR1lZd0tnK2ZTYUovdTY2ZndndTArWjBTbXVmcWxRZ2dJOXY4Y0FOSzAzdVFJRVFBQQ=="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:09:51Z",
+                "labels": {
+                    "modifiedAt": "1797206994",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.r.v1",
+                "namespace": "e2e-pr2-uninstall-after-plain-install-is-not-sequenced",
+                "resourceVersion": "1711199",
+                "uid": "a402e929-b7d9-49a5-a08d-6252ade0a8a2"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:09:54.609 $ .bin/helm-pr2 uninstall r --namespace e2e-pr2-uninstall-after-plain-install-is-not-sequenced --kube-context kind-hip0025-e2e
+[exit 0, 0.2s]
+release "r" uninstalled
+
+
+00:09:55.801 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr2-uninstall-after-plain-install-is-not-sequenced --wait=false
+[exit 0, 0.1s]
+namespace "e2e-pr2-uninstall-after-plain-install-is-not-sequenced" deleted
+
+

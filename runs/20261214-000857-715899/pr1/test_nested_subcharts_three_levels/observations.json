@@ -1,0 +1,12 @@
+[
+  {
+    "label": "apiserver timeline",
+    "value": [
+      "00:14:27.507  apply  Deployment/grandchild-a",
+      "00:14:30.234  ready  Deployment/grandchild-a",
+      "00:14:30.277  apply  Deployment/child-b",
+      "00:14:33.249  ready  Deployment/child-b",
+      "00:14:33.309  apply  Deployment/parent-z"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "label": "uninstall timeline",
+    "value": [
+      "00:15:48.589  delete Deployment/app",
+      "00:15:48.712  delete Deployment/db",
+      "00:15:48.712  delete Deployment/queue"
+    ]
+  },
+  {
+    "label": "deletion timestamps",
+    "value": {
+      "app": "00:15:48.589",
+      "db": "00:15:48.712",
+      "queue": "00:15:48.712"
+    }
+  }
+]

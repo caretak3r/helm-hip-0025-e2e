@@ -1,0 +1,29 @@
+[
+  {
+    "label": "rollback timeline",
+    "value": [
+      "00:10:27.828  patch  Deployment/subchart-a",
+      "00:10:31.635  ready  Deployment/subchart-a",
+      "00:10:31.772  patch  Deployment/subchart-b",
+      "00:10:35.672  ready  Deployment/subchart-b",
+      "00:10:35.809  patch  Deployment/parent",
+      "00:10:39.780  delete Deployment/subchart-d (rev2 only)",
+      "00:10:39.893  delete Deployment/subchart-c (rev2 only)"
+    ]
+  },
+  {
+    "label": "plan batches rev1 / rev3",
+    "value": {
+      "rev1": [
+        "hip-lifecycle/charts/a",
+        "hip-lifecycle/charts/b",
+        "hip-lifecycle"
+      ],
+      "rev3 (rollback)": [
+        "hip-lifecycle/charts/a",
+        "hip-lifecycle/charts/b",
+        "hip-lifecycle"
+      ]
+    }
+  }
+]

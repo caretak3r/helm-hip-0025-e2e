@@ -64,6 +64,25 @@ The [dashboard](https://caretak3r.github.io/helm-hip-0025-e2e/) shows each run i
 
 `runs/<stamp>/REPORT.md` contains the same verdicts as Markdown.
 
+### Run 20261214-000857-715899
+
+This run tests the pull request commits after the rebase onto the upstream `main` commit `3d66be15b`
+(2026-12-12). The rebase did not change the content of a pull request commit. On this `main`, `runInstall` in
+`pkg/cmd/install.go` has one more parameter, so the wiring patch `0001` was rebased onto it and `0004` was made
+again on top of the new `0001`. The content of `0004` did not change. The run used the harness commit
+`352db0839d99`, the kind cluster of run 20261116-145035-876615 (Kubernetes v1.37.0) and new builds. The run status
+is PASS. The results are the same as in run 20261116-145035-876615.
+[Dashboard page](https://caretak3r.github.io/helm-hip-0025-e2e/20261214-000857-715899/index.html),
+[REPORT.md](runs/20261214-000857-715899/REPORT.md),
+[charts](https://caretak3r.github.io/helm-hip-0025-e2e/20261214-000857-715899/charts/index.html).
+
+| Tier | Commit | HIP requirements | Tests | Go unit tests |
+|---|---|---|---|---|
+| PR1 | `9782c4182` | 16 graded: 15 met, 1 deviation (R15) | 21 pass, 28 n/a | 10/10 packages pass, 1 compile only |
+| PR2 | `dce6468a3` | 9 graded: 9 met | 30 pass, 19 n/a | 4/4 packages pass, 1 compile only |
+| PR3 | `0c0592348` | 8 graded: 7 met, 1 extension (R31) | 21 pass, 28 n/a | 3/3 packages pass |
+| Combined | PR2 + PR3 | 32 graded: 30 met, 1 extension, 1 deviation | 49 pass | — |
+
 ### Run 20261116-145035-876615
 
 This run tests the pull request commits after the rebase onto the upstream `main` commit `3c2635de4`

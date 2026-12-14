@@ -1,0 +1,77 @@
+00:10:41.193 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-failure-stops-install-dependent-never-applied --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:10:41.241 $ kubectl --context kind-hip0025-e2e create namespace e2e-pr1-failure-stops-install-dependent-never-applied
+[exit 0, 0.0s]
+namespace/e2e-pr1-failure-stops-install-dependent-never-applied created
+
+
+00:10:41.283 $ .bin/helm-pr1 install r charts/hip-lifecycle-failure --namespace e2e-pr1-failure-stops-install-dependent-never-applied --wait=ordered --timeout 45s --kube-context kind-hip0025-e2e
+[exit 1, 45.1s]
+Error: INSTALLATION FAILED: resource Deployment/e2e-pr1-failure-stops-install-dependent-never-applied/broken not ready. status: InProgress, message: Available: 0/1
+context deadline exceeded
+
+
+00:11:27.387 $ .bin/helm-pr1 status r --namespace e2e-pr1-failure-stops-install-dependent-never-applied --kube-context kind-hip0025-e2e
+[exit 0, 0.1s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:10:41 2026
+NAMESPACE: e2e-pr1-failure-stops-install-dependent-never-applied
+STATUS: failed
+REVISION: 1
+DESCRIPTION: Release "r" failed: resource Deployment/e2e-pr1-failure-stops-install-dependent-never-applied/broken not ready. status: InProgress, message: Available: 0/1
+context deadline exceeded
+RESOURCES:
+==> v1/Deployment
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+broken   0/1     1            0           46s
+
+==> v1/Pod(related)
+NAME                      READY   STATUS    RESTARTS   AGE
+broken-58545dd874-qnjtd   0/1     Running   0          46s
+
+
+TEST SUITE: None
+
+
+00:11:27.458 $ kubectl --context kind-hip0025-e2e get secret -n e2e-pr1-failure-stops-install-dependent-never-applied -l owner=helm,name=r -o json
+[exit 0, 0.0s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLzlSV1RXL2pOaEQ5SzRQcFZiSWxPNXMwdkxWZFlMRkFVUmpkb0lkR3dXSXNqbTBpRk1tU3REZUdvZjllVUxJVUc4a0dTYmFYR2pwWTRzeWJlVS96b1FNYWFoZ0Zlc3hRbVpWRmNjQ1Y4aUYrbGV5MDNiTkVnYk5pZHBtWHM3eWMzNVRYb2l6RVJUbVpYM3k0S3VkNThVRVVCV2FvNmMwdWtrUHRsWXZLR2hUNEoydW13RkNocnhCV3BEUkxBWjZEM2ZxYTRXTUgzYkNKVTU1eDdueVpKNXV0NXp4RTYwS3VUSWlrZFM3WnNaRnNZbTU0eHo0bjU3UmlPVjE2ZTg4R2pJM2dtZVIrQWlGUzNBWUJuODNDMjdYbkVESm9PQVJhczRCZmRxUTBMVFVMS0tabFpXcHJJajlFa0V4U0s4UEFEeld6WklrWjlrQW9zTThhMnd6ckRmbVl0R3c0a3FSSTZmOVI2bzF5dVZZcnJ2ZTE1b0VGWnJoakgzb3Rpa2s1ZWFyUWJ3a1R2cW00QVlLZVhNY0V3bmJaeFlOb0lYS0ljTVNFRFptVTdCb3pKS2YrR3ZGMzh3NjhGNnBXSEZEY2p1bjFRajJiajJkbmc0clc3eE5acFZsTXAxM2tNQjI5MkNUVkpJcm90OXhtSSt6NFh0NktmT3A0Qmo1UUNIbUN1aDBTdjJ2djJneTFyZTlSbUszV0dVWnVuS2JJWVhpd0k3MU5kNGZCUnh4d3JlMlNOSXBEbTZGcWFKMXlObXRsSGtRNW1WM2xwSjB5ak8wUU5PWHpGcThYRDBPOTRZYUc3UHE3eHNxb091V0tvaWp6N3JvcEN0RmRmMlBXcVRReWVyVHVHcSs0em1jWE43T1orSEF0NXRlVHk4dXJ5M2x4VmN6ejRpTDFYcHRoUTBhdE9FUVVtT2Q1Wlg2Q0wxMmpDWGkyUE05ZjgzUlVkTnEzL0dSUGphN01ZNUVKSU9mQ2RGZFc1bDRaS1U3NnR6SkRUNGpLQUtUeUVORGpWaVk0cnJ2SG5wMVdOUVVCWmJvTnJMbU8xbmRuQUEzRmV2TTdMVmtIQVFkeWJrQm8wL21RM1dCOEdpNzk5UGNjQWNiNDZSZlpOOHBRYXI5UG5tcGVzRmRXZnVIYUdoa0VGSU5kbWcya0RQc3d1Z0xrUjJiZmVQbjRFS0NyQXdGUHl1Q0p6V0tyOWNKcVZlOEZmRjc5WWVQQ2MramtlelJNN2E4TWg3RHdkc25pOUFoZ0U2UDd4RkhBd1ZIY0NKaG00S3lQQW40dTIzTkxaVlJVcEQreXB2M0liblp1NDg2NWw1V3B6RnNLWit5YS83NTJSdWdmS1o4UjVCMFZkTzc3L3lpaUtzMXFwNm1iZmVNOExqUFV2R1BkTDRSVU55L3NLOGt1blJjWkRndm8xNlJydDAwZXAzRjJlekl4Nys0eVpMaytMcHlWdDgzcHdvbjJiRStrT2Y1eUVrK1d6ekdsOHJXT3A3dGw5TDNMY0RrU09mU3JmUEdlTERKTTlZc0N0eWJ3UDFzMmRmZTVzQ1R2RmZ0aGlRMlR1SSttak9TSFR0VFhFMysrcFk3NnZUcjk1N1Q0QVFabDlyWTM4SDBTYVoyZlZtaHFpZUNvWmhUNHJtL0I3blBJNmYzWGh1UEdKbm9oRUxiL0RnQUNHVDRBREFzQUFBPT0="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:10:41Z",
+                "labels": {
+                    "modifiedAt": "1797207086",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "failed",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.r.v1",
+                "namespace": "e2e-pr1-failure-stops-install-dependent-never-applied",
+                "resourceVersion": "1713376",
+                "uid": "16b0d3bb-c66f-459d-8c93-2e4772458394"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:11:27.505 $ kubectl --context kind-hip0025-e2e delete namespace e2e-pr1-failure-stops-install-dependent-never-applied --wait=false
+[exit 0, 0.0s]
+namespace "e2e-pr1-failure-stops-install-dependent-never-applied" deleted
+
+

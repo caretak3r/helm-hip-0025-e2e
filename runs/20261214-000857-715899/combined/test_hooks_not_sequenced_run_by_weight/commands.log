@@ -1,0 +1,60 @@
+00:13:32.953 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-hooks-not-sequenced-run-by-weight --ignore-not-found --wait=true --timeout=120s
+[exit 0, 0.0s]
+
+
+00:13:32.996 $ kubectl --context kind-hip0025-e2e create namespace e2e-combined-hooks-not-sequenced-run-by-weight
+[exit 0, 0.0s]
+namespace/e2e-combined-hooks-not-sequenced-run-by-weight created
+
+
+00:13:33.035 $ .bin/helm-combined install r charts/hip-lifecycle-hooks --namespace e2e-combined-hooks-not-sequenced-run-by-weight --wait=ordered --timeout 3m --kube-context kind-hip0025-e2e
+[exit 0, 12.0s]
+NAME: r
+LAST DEPLOYED: Sun Dec 13 19:13:33 2026
+NAMESPACE: e2e-combined-hooks-not-sequenced-run-by-weight
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+
+00:13:46.100 $ kubectl --context kind-hip0025-e2e get secret -n e2e-combined-hooks-not-sequenced-run-by-weight -l owner=helm,name=r -o json
+[exit 0, 0.1s]
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "data": {
+                "release": "SDRzSUFBQUFBQUFDLyt4WWJYUGF1QmIrS3hyZHJ6YnhTMkNEWi9aRG9RMGxwZVIxSVZDWWpteWZZS1d5cEd2SkpDVERmNzhqR1J4b2s1MmsyenV6SDVvd0E3Yk91eDQvNTFpUG1KTWNjSVFMN0dES2J3U09IdkVOTFpUK21vSmtZZ1Vwam5EZ0JTM1hEMXcvdlBMYmtSOUdZZGp3amxwaDBIUzladVI1Mk1HTXZGa2xCWlVVVkdvcU9JNXdueXROR0VPSnlDVUREZGpCU2hOZEtoemgydTdhd1VsR0NtMml6RUdUbEdoaWZtK1N5S2gwR2IyQlpKVXdjRE1odmluczRDVVVxdkxoTmZ6R2o1Njd4aUs2b3pwRFZnWHBqR2lrTWxHeUZIR2hVUXhJd1g5TDRBbWtEcEtzVkUvWFNKV3hEY2w0SXBLT2FtZkwwSHFTd0ZQZ0NRV0ZveTkxcExiRXo4WldnQlNLYWxHc3JCaUQ2T0NnY25Dd1ZRSk9ZbWFxcklzUzFrNXRWRUVpZVBwV3E3WFdudGx0Nk1vMWRyNXNBcDZ2NTJzSE01Rjh3eEV2R1hPd2hsd3lvdmV6cTI4ZTJJSTJWaVJucGhoMnQvRGcwdFBkL1BpT2pLWXM0VU1aQjRldGZ1OGtTM3RETVFnbjk5MWN5emcvYi9VL3lPVmtJZlgwK2lLYjlvNjl5Wlg0MU85MnlzbllaNmUwSStLZ1hReXVVMGJHcVVpN3ZpYmpwcCtzUEw5TDN5MG00MllaaHhkWjJtUExtSDl1bVh2OWJrZE14L2Q2d0lkaUVHVExPRkN0L3NmT2FucnB5NWdQdmNuNFhyMGdwOU5nSktkQjVwM1NkM1J3OVJkOVNXN2FHNm5wOVFVYlhIZVdjWS9kd3BWWVRQSlJIb2NuYkRDdVpDYmhDWnRjWDVpOFB5VmhoMDBlYkY3ZWRPemZ4YjFqYjJyemZMZm9meHplVGNmYjJNMzFDVXZDaXl6aEYrZHhjQzhuNGJkVy8wT1RwZmxvVmN2MGhzdVlYMlJrM0dRSjM5SHR2bHNNTHZkcnQ3dlc3M1prUEQ3bVV4TXZIejNBK0dRSjc4WDk0UFp6OEozY2JSejRlakp1Zmp1bG5ialBoNkpQN3haOTZ0L2E3M3gwU0s3UEY1KzdKMm1YZW5wd0xyT2t4OGJUNjVNSE1tNlhwN1JESjljWHQ2VGJEajZmeTRKVWRqN0ZRZjlUUEI1NWs3SFpzdzgyN2pnLzFpWWUwbXN2eWNvUHAyUEd5Y2R6UFR3WGkzN3Z1SXp6dGxmVnNmbHd1aEEyUHRJYnFmaXkrVUM2Ylp2aktlM2NKZmxmQmhzUGFlOVl4ZStlbDZ0eDlGNHMrcmUvOS9kVis3djQ4MC9zNEZ5a211YXc1WHl2N1FhSFYwRVkrWWRSZU5RSW0zOEVSMGV0cHU5Nmg0YjIxM01ITHdrclFkV2R4dnhZTUJFVGhxUEh0WU5wVGhiR0hGOVFmaC81amVBUGx6QkpPVmdlSStucVBUQ3l3bEg0Rmxsbnk0NC83V3p0WUpWa2tKTXQ5VlZYVCtsN251ZTc5blBsZVpIOVRMRmoyVlp0ZFY0cWxwVnVlTUdSMS9UQ3czQmJMQWZuaE5NYk1FWENydXZPK0gvUXBTaUxCQ0wwVExQYmF4UUhUeXhjOVU5THd6UCsxS1FpUktSVUIwdC94cjlSbmtib3ZaWExnZXNaMzdiWGFNWVJNcndlSVd0MnhwV0V4TjR0UURLYUVCVWgzMXdxWUpCb1VkZzFoSEtpazJ4QVltQXFRbzlFeW8yQnRWbmV4cmFWM1hWbS90Z0xlZ2pWM3MyZmhpS25uSmhHM2l0SUFtZFFVSkZlMnAxV0VmSzJjb25nbWxBT2hhcFZFWEkzYWQxQi9IUVRJWXVJQ1AwQWlCOWt6a3JHemdTanlTcEMvWnVoMEdjRktGdTdKMEVESWNwQnFiTkN4QkR0TGlHVWFTMTdvQ1AwS0luT0luVGdJQ2tLSGFFamI3MHZTVG5WbERDTHhUcTdjRjlHN3VmdXovaU12eDR5MWRQeDZ6RlQyZjBub0trcy9BUnFkaFIvdytaTnNNRU9sb3h3dzVYMUtPazdtTUVTV0RYb0djOHZEdHdwU0xQcU9YZzdISGZNdHRvWnNaNGtuUzliUnA3UEhRenBZak5DM2hRaTN4bVF0WGdhYk0zdytYZXV2NStUTjNINHI5T3E1K0JhYmU3Z3VBNzhzWHJ6T0h1emR3ZWJCd1ZIdU9UMVd3TTJsb3VDUXJHZHRyYzhYN21pUElWN1c4RlhadnY4ZzJ1NzdhSVFwZHdiei9IL3oxMjFSYStzMUE4Vi93ZWw4cDFYYi9FdnFkV3Y4R2YvSFd4VmRuMmFHKzRkMEVXbTNaenlVcmxOWEpmbVJNVDRiMzIvOFBLMU0wanNzcmtGK0E2ZG40ajRXUjUvSmlhelNEZ1gyaExwbGlJellIbERaZFo1aEdRQkxxM2U3SDljM3RpTDBBeTd6UmwrUmlBRkJocGN1YUhMR0c1RVVlWHBKZ1ZZdnp1dDVidjJzRWY1QlNodFFMbXhOSVFsRksraWVlUHNHWjZQUzdXS2hXSDZzTFc3bklnOEo2YVFYMlpZWlRQc21PU1M2aHZ1cVViZURNOHR3OElTdU1VVTNpa1NubStPVW9yUzBxOE5HdEt2Ukw5d3BoSUVZZUMxNnpPVjdlbkppeHF0aHU4RmJmK28xcEFaVVFaMGwyV1NBS1RWSVV1MU1UaHltK2JoTkFhLzJqMm9Uakh3Yy91QTV6c25FYnRvK1hkaDk1ZWk5amRvZndhMHJVWndlTmp5RDE4UDJuYkREOEt3M1g0ZGFOK0UyYm16TitLWThpbEpFbU1jQW5BVGtjZVVRMXJoMCtWQ3UzVm5jb3VTdS9GcWd3ZDcvQ2ZaNm1zT09oTUc3VW9SdlA3ZkFJUlBRaDVoRlFBQQ=="
+            },
+            "kind": "Secret",
+            "metadata": {
+                "creationTimestamp": "2026-12-14T00:13:33Z",
+                "labels": {
+                    "modifiedAt": "1797207225",
+                    "name": "r",
+                    "owner": "helm",
+                    "status": "deployed",
+                    "version": "1"
+                },
+                "name": "sh.helm.release.v1.r.v1",
+                "namespace": "e2e-combined-hooks-not-sequenced-run-by-weight",
+                "resourceVersion": "1714860",
+                "uid": "fd0127d4-0042-485e-8641-9ac09a7320f7"
+            },
+            "type": "helm.sh/release.v2"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+
+
+00:13:46.154 $ kubectl --context kind-hip0025-e2e delete namespace e2e-combined-hooks-not-sequenced-run-by-weight --wait=false
+[exit 0, 0.0s]
+namespace "e2e-combined-hooks-not-sequenced-run-by-weight" deleted
+
+
